@@ -429,6 +429,164 @@
    }
   }
  },
+ "teste-escada": {
+  "nome": "Escada",
+  "pasta": "escada",
+  "etapas": {
+   "capa": {
+    "nome": "Capa",
+    "img": "img/teste-escada/capa.png",
+    "tipo": "capa",
+    "textos": {
+     "assinatura": "Dr. Lucca Marques · Médico · CRM-GO 33.990",
+     "texto": "Teste · 2 minutos",
+     "titulo": "Descubra a idade real do seu condicionamento",
+     "texto_2": "Para começar, você é:",
+     "opcao_1": "Mulher",
+     "opcao_2": "Homem"
+    }
+   },
+   "idade": {
+    "nome": "Idade",
+    "img": "img/teste-escada/idade.png",
+    "tipo": "roda",
+    "textos": {
+     "titulo": "Quantos anos você tem?",
+     "texto": "anos",
+     "botao": "Continuar"
+    }
+   },
+   "nome": {
+    "nome": "Nome",
+    "img": "img/teste-escada/nome.png",
+    "tipo": "campo",
+    "textos": {
+     "titulo": "Como o Dr. Lucca pode te chamar no seu resultado?",
+     "botao": "Continuar",
+     "link": "Pular"
+    }
+   },
+   "estudo": {
+    "nome": "O estudo da Noruega",
+    "img": "img/teste-escada/estudo.png",
+    "tipo": "tela",
+    "textos": {
+     "titulo": "Ana, fôlego também tem idade.",
+     "texto": "37 mil noruegueses acompanhados por 24 anos.",
+     "texto_2": "Quem tinha o condicionamento estimado mais baixo morreu mais cedo, principalmente de doença do coração.",
+     "texto_3": "A conta usa só o que você já sabe: idade, cintura, batimento em repouso e quanto você se mexe.",
+     "nota": "Fonte: Nes et al., Med Sci Sports Exerc 2014 · estudo HUNT, Noruega",
+     "botao": "Continuar"
+    }
+   },
+   "cintura": {
+    "nome": "Cintura",
+    "img": "img/teste-escada/cintura.png",
+    "tipo": "tela",
+    "textos": {
+     "titulo": "Ana, qual é a medida da sua cintura?",
+     "nota": "Na altura do umbigo, sem encolher a barriga. Sem fita métrica: passe um barbante e meça na régua. Pode ser aproximado.",
+     "texto": "cm",
+     "botao": "Continuar"
+    }
+   },
+   "fc": {
+    "nome": "Batimento em repouso",
+    "img": "img/teste-escada/fc.png",
+    "tipo": "tela",
+    "textos": {
+     "titulo": "Qual é o seu batimento em repouso?",
+     "nota": "Sentada, depois de alguns minutos parada. Se o seu relógio mede, use o número dele.",
+     "texto": "por min",
+     "botao": "Continuar",
+     "link": "Não sei: medir agora (30 s)"
+    }
+   },
+   "pulso": {
+    "nome": "Medir o pulso (30 s)",
+    "img": "img/teste-escada/pulso.png",
+    "tipo": "tela",
+    "textos": {
+     "titulo": "Vamos medir agora",
+     "texto": "Sente e fique parada por um minuto. Ponha dois dedos no pulso, logo abaixo do polegar, ou no pescoço, ao lado da garganta. Toque em Começar e conte as batidas até o relógio parar.",
+     "texto_2": "30",
+     "botao": "Começar"
+    }
+   },
+   "freq": {
+    "nome": "Exercício por semana",
+    "img": "img/teste-escada/freq.png",
+    "tipo": "escolha",
+    "textos": {
+     "titulo": "Quantas vezes por semana você faz exercício?",
+     "nota": "Caminhada rápida, academia, bicicleta, dança, esporte…",
+     "opcao_1": "Quase nunca",
+     "opcao_2": "1 vez por semana",
+     "opcao_3": "2 a 3 vezes",
+     "opcao_4": "Quase todo dia",
+     "botao": "Continuar"
+    }
+   },
+   "incomodo": {
+    "nome": "O que mais incomoda",
+    "img": "img/teste-escada/incomodo.png",
+    "tipo": "escolha",
+    "textos": {
+     "titulo": "O que mais te incomoda hoje?",
+     "opcao_1": "Canso fácil na escada ou na subida",
+     "opcao_2": "Falta disposição no dia a dia",
+     "opcao_3": "Quero cuidar do coração",
+     "opcao_4": "Quero voltar a me exercitar",
+     "opcao_5": "Quero viver mais e melhor",
+     "botao": "Continuar"
+    }
+   },
+   "carregando": {
+    "nome": "Calculando",
+    "img": "img/teste-escada/carregando.png",
+    "tipo": "carregando",
+    "textos": {
+     "texto": "45%",
+     "titulo": "Aplicando a conta do estudo HUNT…"
+    }
+   },
+   "resultado": {
+    "nome": "Resultado (A: na tela)",
+    "img": "img/teste-escada/resultado.png",
+    "tipo": "resultado",
+    "textos": {
+     "nota": "Ana, a idade do seu condicionamento é",
+     "texto": "50anos",
+     "texto_2": "10 anos acima da sua idade",
+     "nota_2": "Sua idade",
+     "texto_3": "40",
+     "nota_3": "Seu condicionamento",
+     "texto_4": "50",
+     "texto_5": "Seu fôlego está um pouco abaixo da média para uma mulher de 40 anos.",
+     "nota_4": "Consumo máximo de oxigênio (VO₂ máx) estimado: 35 mL/kg/min. A média para a sua idade é 39.",
+     "assinatura": "Dr. Lucca Marques · Médico · CRM-GO 33.990",
+     "titulo": "Ana, quer baixar a idade do seu condicionamento?",
+     "texto_6": "O Dr. Lucca analisa as suas respostas e te diz por onde começar, sem custo.",
+     "botao": "Quero saber por onde começar",
+     "link": "ou pelo Direct do Instagram",
+     "nota_5": "Estimativa pela conta do estudo HUNT (Noruega), não é exame. O teste de esteira mede de verdade."
+    },
+    "inteira": "img/teste-escada/resultado-inteira.png"
+   },
+   "trava": {
+    "nome": "Resultado (B: pela conversa)",
+    "img": "img/teste-escada/trava.png",
+    "tipo": "tela",
+    "textos": {
+     "titulo": "Ana, o seu resultado está pronto",
+     "texto": "O Dr. Lucca te manda a idade do seu condicionamento no Direct, com o que ela quer dizer para você.",
+     "botao": "Receber meu resultado no Direct",
+     "link": "ou no WhatsApp",
+     "nota": "Estimativa pela conta do estudo HUNT (Noruega), não é exame."
+    }
+   }
+  }
+ },
  "quiz-longevidade": {
   "nome": "Quiz da longevidade",
   "pasta": "longevidade",
@@ -1120,7 +1278,7 @@
     "textos": {
      "assinatura": "Dr. Lucca Marques · Médico · CRM-GO 33.990",
      "texto": "Teste · 12 frases · 2 minutos",
-     "titulo": "Descubra qual dos 4 tipos de engordar é o seu",
+     "titulo": "Descubra qual dos 4 tipos de ganho de gordura é o seu",
      "texto_2": "Para começar, você é:",
      "opcao_1": "Mulher",
      "opcao_2": "Homem"
@@ -1157,19 +1315,6 @@
      "texto": "kg",
      "rotulo_2": "Altura",
      "texto_2": "cm",
-     "botao": "Continuar"
-    }
-   },
-   "mayo": {
-    "nome": "O estudo da Mayo",
-    "img": "img/teste-tipos/mayo.png",
-    "tipo": "estudo",
-    "textos": {
-     "titulo": "Nem todo mundo engorda pelo mesmo motivo.",
-     "texto": "Na Mayo Clinic, os médicos acharam 4 tipos.",
-     "texto_2": "Os pacientes tratados pelo tipo perderam quase o dobro de peso em 1 ano: 15,9% contra 9,0% dos tratados do jeito de sempre.",
-     "texto_3": "Agora, frases rápidas. Toque no quanto cada uma parece com você.",
-     "nota": "Fonte: Acosta et al., Obesity 2021 · 312 pacientes da Mayo Clinic, em 2 grupos",
      "botao": "Continuar"
     }
    },
@@ -1404,14 +1549,14 @@
      "item_1": "Quando fico ansiosa ou preocupada, a vontade de comer aumenta. quase sempre",
      "item_2": "Fico tensa ou nervosa durante o dia. quase sempre",
      "item_3": "Num dia ruim, a comida é o que me acalma. quase sempre",
-     "texto": "Isso tem cara de",
+     "texto": "Características de:",
      "texto_2": "FOME EMOCIONAL",
      "texto_3": "come por emoção",
      "texto_4": "A ansiedade puxa a vontade de comer: a comida vira o jeito de aliviar a tensão, mesmo sem fome de verdade.",
      "texto_5": "A fome emocional não se resolve só com dieta da internet e academia. Se quem puxa a comida é a ansiedade, cortar comida não tira a ansiedade: a vontade volta junto com a tensão.",
      "assinatura": "Dr. Lucca Marques · Médico · CRM-GO 33.990",
      "titulo": "Ana, quer uma estratégia para o seu tipo?",
-     "texto_6": "Mande a mensagem pronta no WhatsApp. O Dr. Lucca analisa as suas respostas e te diz por onde começar para ter mais disposição no dia a dia.",
+     "texto_6": "Receba um plano para controlar a fome emocional, sem custo.",
      "botao": "Quero a minha estratégia",
      "link": "ou pelo Direct do Instagram",
      "nota_2": "Estimativa pelas suas respostas, não é diagnóstico."
