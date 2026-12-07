@@ -561,7 +561,7 @@ const semAnaliseP = p => p.funil === 'pele-idade' && (p.etapa === 'limite' || p.
 const temPele = l => (l.partes || []).some(p => (p.funil === 'pele-idade' || p.funil === 'pele2' || p.etapa === 'pele-resultado') && !semAnaliseP(p));
 const ehPI = l => (l.partes || []).some(p => p.funil === 'pele-idade');
 // 13/11 (d-20261113-narrativa-analise-todas-iscas): os testes que seguem o passo a passo da pele (a mesma próxima ação no cartão)
-const ehPasso = l => (l.partes || []).some(p => ['pele-idade', 'teste-braco', 'teste-pernas', 'quiz-longevidade', 'teste-emagrecimento', 'teste-tipos', 'pele2'].includes(p.funil) && p.etapa !== 'pele-resultado');   // 22/11: teste-tipos (livowa.com/tipos)
+const ehPasso = l => (l.partes || []).some(p => ['pele-idade', 'teste-braco', 'teste-pernas', 'quiz-longevidade', 'teste-emagrecimento', 'teste-tipos', 'teste-escada', 'pele2'].includes(p.funil) && p.etapa !== 'pele-resultado');   // 22/11: teste-tipos (livowa.com/tipos)
 const soSemAnalise = l => { const ps = (l.partes || []).filter(p => p.funil === 'pele-idade'); return ps.length > 0 && ps.every(semAnaliseP); };
 function proxAcao(l, et){
   const pi = ehPasso(l);
@@ -584,7 +584,7 @@ function apagaFoto(l){
   return dias <= 0 ? 'A foto já apagou (7 dias)' : dias === 1 ? 'A foto apaga em 1 dia' : `A foto apaga em ${dias} dias`;
 }
 const NOME_PI = 'Pele: idade e vitalidade';   // livowa.com/pele (funnelId pele-idade, 04/11)
-const NOME_FUNIL = p => p.etapa === 'pele-resultado' ? 'Pele' : p.funil === 'pele2' ? 'Pele 2' : p.funil === 'pele-idade' ? NOME_PI : p.funil === 'teste-pernas' ? 'Pernas' : p.funil === 'quiz-longevidade' ? 'Quiz' : p.funil === 'teste-braco' ? 'Idade muscular' : p.funil === 'teste-emagrecimento' ? 'Emagrecimento' : p.funil === 'teste-tipos' ? '4 tipos' : p.funil;
+const NOME_FUNIL = p => p.etapa === 'pele-resultado' ? 'Pele' : p.funil === 'pele2' ? 'Pele 2' : p.funil === 'pele-idade' ? NOME_PI : p.funil === 'teste-pernas' ? 'Pernas' : p.funil === 'quiz-longevidade' ? 'Quiz' : p.funil === 'teste-braco' ? 'Idade muscular' : p.funil === 'teste-emagrecimento' ? 'Emagrecimento' : p.funil === 'teste-tipos' ? '4 tipos' : p.funil === 'teste-escada' ? 'Escada' : p.funil;
 let LEADS = [], filtro = 'fila', CARREGOU = false;
 // 13/11 (CRM v3): o banco devolve conversa_em, proximo_toque_em e primeira_resposta_em (sql-crm-v3.sql)? Sem isso, a
 // página esconde as datas e funciona como antes
@@ -662,7 +662,7 @@ function quemHtml(l){
 // (vermelho depois de 24 h na fila); na pele nova, o incômodo dela; UM botão que já faz a próxima ação e o ⋯ que abre o lead
 // inteiro. Etapa, nota, aceite, etiquetas, resumo e "a foto apaga" ficam dentro do lead (a foto vira um ponto nos 2 últimos dias).
 const TESTE_1 = p => p.etapa === 'pele-resultado' || p.funil === 'pele2' || p.funil === 'pele-idade' ? 'Pele'
-  : { 'teste-pernas':'Pernas', 'quiz-longevidade':'Quiz', 'teste-braco':'Braço', 'teste-emagrecimento':'Emagrecimento', 'teste-tipos':'4 tipos' }[p.funil] || p.funil || '';
+  : { 'teste-pernas':'Pernas', 'quiz-longevidade':'Quiz', 'teste-braco':'Braço', 'teste-emagrecimento':'Emagrecimento', 'teste-tipos':'4 tipos', 'teste-escada':'Escada' }[p.funil] || p.funil || '';
 const INC_PI = { cansada:m => m ? 'cara de cansado' : 'cara de cansada', caindo:() => 'rosto caindo', pescoco:() => 'pescoço e papada', palpebra:() => 'pálpebra pesando',
   manchas:() => 'manchas e rugas', velho:m => m ? 'parece mais velho' : 'parece mais velha' };
 function incomodoCurto(l){
@@ -1091,11 +1091,12 @@ async function salvarPorta(el){
 }
 
 // ---------- Funil (01/11): onde as pessoas caem, etapa por etapa (RPCs funil_opcoes e funil_etapas, pela edge) ----------
-const FUNIS = [['teste-pernas','Pernas'],['teste-pele','Pele'],['pele2','Pele 2'],['pele-idade',NOME_PI],['teste-braco','Idade muscular'],['teste-emagrecimento','Emagrecimento'],['teste-tipos','4 tipos'],['quiz-longevidade','Quiz'],['link-bio','Link da bio'],['quiz-metabolico','Quiz do app']];
+const FUNIS = [['teste-pernas','Pernas'],['teste-pele','Pele'],['pele2','Pele 2'],['pele-idade',NOME_PI],['teste-braco','Idade muscular'],['teste-emagrecimento','Emagrecimento'],['teste-tipos','4 tipos'],['teste-escada','Escada'],['quiz-longevidade','Quiz'],['link-bio','Link da bio'],['quiz-metabolico','Quiz do app']];
 const ETAPA = {
   'teste-pernas': { inicio:'Capa do teste', como:'Como funciona', dados:'Idade, peso e altura', camera:'Câmera (5 levantadas)', resultado:'Resultado', fechar:'Médico (tela final)' },
   'pele2': { capa:'Capa (promessa)', nome:'Nome', sexo:'Sexo', seguranca:'Gestação/amamentação', alergia:'Alergia', incomoda:'O que incomoda (fotos)', tipo:'Tipo de pele', sol:'Sol por dia', agua:'Água', sono:'Sono', rotina:'Rotina', objetivo:'Objetivo', instrucao:'Instrução da câmera (aceite)', scan:'Câmera (frente e lados)', carregando:'Analisando', resultado:'Resultado', fechar:'Médico + dois caminhos', erro:'Erro' },
   'pele-idade': { inicio:'Abriu a página', capa:'Capa = sexo (v2) · capa (v1)', sexo:'Sexo (v1)', idade:'Idade real (roda)', reforco1:'Interstício 1 (gêmeos)', nome:'Nome (com Pular)', espelho:'Espelho (o que mais incomoda, v3)', sol:'Sol', cigarro:'Cigarro', reforco2:'Interstício 2 (cigarro)', metabolico:'Pressão e glicose', movimento:'Movimento', sono:'Sono e energia', futuro:'Daqui a 10 anos', instrucao:'Instrução da câmera (aceite)', scan:'Câmera (3 fotos; v1 só de frente)', carregando:'Analisando', resultado:'Resultado (idade do rosto)', fechar:'Médico (um passo)', erro:'Erro' },
+  'teste-escada': { capa:'Capa = sexo', idade:'Idade (roda)', nome:'Nome', estudo:'Interstício: o estudo HUNT', cintura:'Cintura (roda)', fc:'Batimento em repouso (roda)', pulso:'Medir o pulso (30 s)', freq:'Exercício por semana', dur:'Duração', int:'Intensidade', incomodo:'O que mais incomoda', carregando:'Calculando', resultado:'Resultado (A)', trava:'Resultado pela conversa (B)' },
   'teste-tipos': { capa:'Capa = sexo', idade:'Idade (roda)', nome:'Nome', medidas:'Peso e altura', mayo:'Interstício: a Mayo e os 4 tipos', cb1:'Frase 1 · cérebro', ef1:'Frase 2 · estômago', em1:'Frase 3 · emocional', gl1:'Frase 4 · gasto', cb2:'Frase 5 · cérebro', ef2:'Frase 6 · estômago', mais1:'Interstício: mais de um tipo', em2:'Frase 7 · emocional', gl2:'Frase 8 · gasto', cb3:'Frase 9 · cérebro', ef3:'Frase 10 · estômago', em3:'Frase 11 · emocional', gl3:'Frase 12 · gasto', tentou:'O que já tentou', objetivo:'Objetivo', carregando:'Calculando', resultado:'Resultado (tela final)' },   // 22/11
   'teste-emagrecimento': { capa:'Capa (promessa)', sexo:'Sexo', fase:'Gestação/amamentação', idade:'Idade', nome:'Nome', medidas:'Peso e altura', cintura:'Cintura (até 03/11)', acontece:'O que mais acontece (decide o perfil)', tentou:'O que já tentou', ciclo:'Menstruação', pele:'Pelos, espinhas, cabelo', tireoide:'Sinais da tireoide', exames:'Pressão, glicose, gordura', remedios:'Remédios contínuos', vontade:'Vontade de comer', sono:'Sono', ronco:'Ronco', forca:'Força', proteina:'Proteína (até 03/11)', objetivo:'Objetivo', carregando:'Calculando', resultado:'Resultado', fechar:'Médico (um passo)' },
   'teste-pele': { 'pele-inicio':'Início da pele (aceite)', 'pele-camera':'Câmera da selfie', 'pele-envio':'Conferir e enviar a foto', 'pele-analise':'Analisando a foto', 'pele-resultado':'Tela final da pele', 'pele-erro':'Erro na pele' },
@@ -1547,6 +1548,24 @@ const DET = {
       ['objetivo', 'Objetivo', { roupas:'voltar a usar as roupas que gosta', nao_voltar:'parar de engordar tudo de novo', disposicao:'ter mais disposição no dia a dia', saude:'cuidar da saúde e dos exames', corpo:'se sentir bem com o corpo', outro:'outro' }]],
     ocultoResp:['nome', 'faseAuto'], nome:true,   // 12/11: o nome vai na linha Nome (linhaNome), no topo das respostas
   },
+  // 07/12: livowa.com/escada (idade do condicionamento, conta do HUNT). Chaves conferidas no escada/app.js (complete):
+  // variante (a = resultado na tela, b = pela conversa), idade_cond, idade, dif, vo2, media, pct, faixa, pa;
+  // respostas: sexo, idade, cintura, fc, fc_como, freq (0-3), dur (1|1,5), int (1|5|10), incomodo, nome
+  'teste-escada': {
+    res:(e, d) => d.idade_cond != null ? `Condicionamento de ${d.idade_cond} anos (tem ${d.idade})${d.variante === 'b' ? ' · espera o resultado' : ''}` : e.resumo,
+    principal:[['idade_cond', 'Idade do condicionamento', v => `${v} anos (20 a 75)`], ['idade', 'Idade real', anos],
+      ['dif', 'Diferença', v => +v > 0 ? `${v} anos acima` : +v < 0 ? `${-v} anos abaixo` : 'igual'],
+      ['vo2', 'VO₂ máx estimado', un(' mL/kg/min')], ['media', 'Média para a idade e o sexo', un(' mL/kg/min')], ['pct', 'Fôlego em % da média', un('%')],
+      ['faixa', 'Faixa', { acima:'acima da média', pouco_abaixo:'um pouco abaixo da média (85 a 99%)', abaixo:'abaixo da média (menos de 85%)' }],
+      ['variante', 'Fim que ela viu', { a:'A: resultado na tela', b:'B: pediu o resultado pela conversa (mandar a mensagem com o resultado)' }],
+      ['pa', 'Índice de atividade (0 a 45)']],
+    respostas:[['sexo', 'Sexo', SEXO], ['idade', 'Idade', anos], ['cintura', 'Cintura', un(' cm')], ['fc', 'Batimento em repouso', un(' por min')],
+      ['fc_como', 'Como deu o batimento', { mediu:'mediu na página (30 s × 2)', rolou:'escolheu na roda', confirmou:'confirmou na roda', padrao:'deixou o número inicial da roda (72/70)' }],
+      ['freq', 'Exercício por semana', { 0:'quase nunca', 1:'1 vez', 2:'2 a 3 vezes', 3:'quase todo dia' }],
+      ['dur', 'Duração', { 1:'menos de 30 min', 1.5:'30 min ou mais' }], ['int', 'Intensidade', { 1:'leve', 5:'ofegante e suando', 10:'perto do limite' }],
+      ['incomodo', 'O que mais incomoda', { escada:'cansa fácil na escada ou na subida', disposicao:'falta disposição no dia a dia', coracao:'quer cuidar do coração', voltar:'quer voltar a se exercitar', viver:'quer viver mais e melhor' }]],
+    ocultoResp:['nome'], nome:true,
+  },
   // 22/11: livowa.com/tipos (teste dos 4 tipos de engordar, Acosta 2021). Chaves conferidas no tipos/app.js (complete):
   // tipo, tipos ('cb+ef'), forte, pontos {cb, ef, em, gl} de 0 a 9, imc; respostas: sexo, idade, peso, altura, cb1..gl3 (0-3), tentou, objetivo
   'teste-tipos': {
@@ -1740,7 +1759,7 @@ async function ver(c){
     if (!j.lista.length && !FOTOS.length){ $('gestao').innerHTML = ''; return poeOut(`<p class="aviso">Nenhum resultado com ${esc(c)}.</p>`); }
     poeOut(j.lista.map(e => {
       const quando = new Date(e.quando).toLocaleString('pt-BR', { timeZone:TZ, dateStyle:'short', timeStyle:'short' });
-      const nome = e.etapa === 'pele-resultado' ? 'Pele' : e.funil === 'pele2' ? 'Pele 2' : e.funil === 'pele-idade' ? NOME_PI : e.funil === 'teste-pernas' ? 'Pernas' : e.funil === 'quiz-longevidade' ? 'Quiz de longevidade' : e.funil === 'teste-braco' ? 'Idade muscular' : e.funil === 'teste-emagrecimento' ? 'Emagrecimento' : e.funil === 'teste-tipos' ? '4 tipos' : e.funil;
+      const nome = e.etapa === 'pele-resultado' ? 'Pele' : e.funil === 'pele2' ? 'Pele 2' : e.funil === 'pele-idade' ? NOME_PI : e.funil === 'teste-pernas' ? 'Pernas' : e.funil === 'quiz-longevidade' ? 'Quiz de longevidade' : e.funil === 'teste-braco' ? 'Idade muscular' : e.funil === 'teste-emagrecimento' ? 'Emagrecimento' : e.funil === 'teste-tipos' ? '4 tipos' : e.funil === 'teste-escada' ? 'Escada' : e.funil;
       const g = (e.etapa === 'pele-resultado' || e.funil === 'pele2' || e.funil === 'pele-idade') && e.dados?.foto; if (g) usados.add(g);
       if (e.funil === 'pele2') return cartaoPele2(e, quando, g);
       if (e.funil === 'pele-idade') return cartaoPeleIdade(e, quando, g);
@@ -1752,7 +1771,7 @@ async function ver(c){
     window.ROTEIRO?.depois(c);
     // 13/11: registro de uso: só o tipo do teste e se é treino (o código fica na memória da aba, para contar reaberturas)
     const e0 = (j.lista || [])[0], lx = LEADS.find(x => x.codigo === c);
-    window.USO?.abriuLead(c, e0 ? (e0.etapa === 'pele-resultado' ? 'pele' : { 'teste-pernas':'pernas', 'teste-braco':'braco', 'quiz-longevidade':'quiz', 'teste-emagrecimento':'emagrecimento', 'teste-tipos':'tipos' }[e0.funil] || e0.funil) : 'nenhum', lx ? ehTreino(lx) : false);
+    window.USO?.abriuLead(c, e0 ? (e0.etapa === 'pele-resultado' ? 'pele' : { 'teste-pernas':'pernas', 'teste-braco':'braco', 'quiz-longevidade':'quiz', 'teste-emagrecimento':'emagrecimento', 'teste-tipos':'tipos', 'teste-escada':'escada' }[e0.funil] || e0.funil) : 'nenhum', lx ? ehTreino(lx) : false);
   } catch { window.USO?.sinal('erro', { onde:'lead' }); poeOut('<p class="aviso">Sem conexão.</p>'); }
 }
 // Fotos de um grupo, com a chave certa: pele antiga = repouso/sorriso/sobrancelhas; pele2 = frente/esquerda/direita.
@@ -1791,12 +1810,12 @@ $('out').addEventListener('click', async ev => {
 // ---------- Kit de resposta (01/11): faixa, mensagens prontas e modo react; tudo local, nada vai para o servidor ----------
 let KB = [], KM = [], KIT_NOME = '', KIT_COD = '', NOME_G = '', R = null;   // KB = blocos da tela; KM = mensagens desenhadas; KIT_NOME começa com o nome guardado (NOME_G, 12/11) e o que ele digitar fica só nesta tela
 const kitTeste = e => e.etapa === 'pele-resultado' ? 'pele' : e.funil === 'pele2' ? 'pele2' : e.funil === 'pele-idade' ? 'pele-idade' : e.funil === 'teste-braco' ? 'braco' : e.funil === 'teste-pernas' ? 'pernas'
-  : e.funil === 'quiz-longevidade' ? 'quiz-longevidade' : e.funil === 'teste-emagrecimento' ? 'quiz-emagrecimento' : e.funil === 'teste-tipos' ? 'quiz-tipos' : null;
+  : e.funil === 'quiz-longevidade' ? 'quiz-longevidade' : e.funil === 'teste-emagrecimento' ? 'quiz-emagrecimento' : e.funil === 'teste-tipos' ? 'quiz-tipos' : e.funil === 'teste-escada' ? 'quiz-escada' : null;
 // 13/11 (d-20261113-narrativa-analise-todas-iscas): uma narrativa só; braço, pernas, quizzes e pele2 seguem o passo a passo da pele
-const PASSO_KIT = new Set(['pele-idade', 'braco', 'pernas', 'pele2', 'quiz-longevidade', 'quiz-emagrecimento', 'quiz-tipos']);
+const PASSO_KIT = new Set(['pele-idade', 'braco', 'pernas', 'pele2', 'quiz-longevidade', 'quiz-emagrecimento', 'quiz-tipos', 'quiz-escada']);
 const FOTO_KIT = new Set(['pele', 'pele2', 'pele-idade']);
 // "Agora não": o próximo teste de quem fez cada um (o da pele nova vai pelo desejo dela)
-const NUTRIR_TESTE = { braco:'reconhecer', pernas:'chegar10', pele2:'reconhecer', 'quiz-longevidade':'chegar10', 'quiz-emagrecimento':'chegar10', 'quiz-tipos':'chegar10' };
+const NUTRIR_TESTE = { braco:'reconhecer', pernas:'chegar10', pele2:'reconhecer', 'quiz-longevidade':'chegar10', 'quiz-emagrecimento':'chegar10', 'quiz-tipos':'chegar10', 'quiz-escada':'chegar10' };
 // o que vai na tela do gravador e da revisão: as fotos (pele) ou o quadro com o resultado (os outros)
 function telasKit(b){
   if (FOTO_KIT.has(b.t)) return fotosDoGrupo(b.g, b.e).filter(f => f.url).map(f => ({ rot:f.rot, url:f.url, chave:f.chave }));
@@ -2618,7 +2637,7 @@ $('f').addEventListener('submit', e => { e.preventDefault(); const c = $('c').va
 // volta ao app (iPhone): recarrega a caixa
 // ---------- 13/11: a aba Ajustes ----------
 const AJ = { escopo:'geral', lead:'', tempo:{} };
-const AJ_TESTES = [['pele-idade', 'Pele: idade e vitalidade'], ['teste-braco', 'Idade muscular (braço)'], ['teste-pernas', 'Pernas'], ['quiz-longevidade', 'Quiz da longevidade'], ['pele2', 'Pele 2'], ['pele', 'Pele (selfie, antiga)'], ['teste-emagrecimento', 'Emagrecimento'], ['teste-tipos', '4 tipos de engordar']];
+const AJ_TESTES = [['pele-idade', 'Pele: idade e vitalidade'], ['teste-braco', 'Idade muscular (braço)'], ['teste-pernas', 'Pernas'], ['quiz-longevidade', 'Quiz da longevidade'], ['pele2', 'Pele 2'], ['pele', 'Pele (selfie, antiga)'], ['teste-emagrecimento', 'Emagrecimento'], ['teste-tipos', '4 tipos de engordar'], ['teste-escada', 'Escada (idade do condicionamento)']];
 const AJ_COORTES = [['treino', 'Treino'], ['pele', 'PELE'], ['pernas', 'PERNAS'], ['musculo', 'MÚSCULO'], ['idade', 'IDADE'], ['bio', 'Bio'], ['direct', 'Direct'], ['whatsapp', 'WhatsApp']];
 const nomeEscopo = e => e === 'padrão' || e === 'geral' ? e : e.startsWith('coorte:') ? 'coorte ' + e.slice(7).toUpperCase() : e.slice(6);
 const cadeiaAj = () => AJ.escopo === 'geral' ? ['geral'] : [AJ.escopo, 'geral'];

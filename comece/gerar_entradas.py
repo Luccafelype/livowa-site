@@ -8,6 +8,7 @@ SITE = 'https://livowa.com'
 # id do roteador → (pasta do teste, descrição, imagem em comece/img/ ou None)
 ENTRADAS = {
     'tipos': ('tipos', '12 frases, 2 minutos. Dr. Lucca Marques', 'tipos.jpg'),
+    'escada': ('escada', 'Teste de 2 minutos pela conta do estudo HUNT (Noruega). Dr. Lucca Marques', None),
     'braco': ('braco', 'Teste rápido com o celular na mão. Dr. Lucca Marques', None),
     'emag': ('emagrecimento', 'Teste rápido. Dr. Lucca Marques', None),
     'pelenova': ('pele', 'Teste rápido pela foto do rosto. Dr. Lucca Marques', None),

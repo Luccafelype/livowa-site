@@ -918,6 +918,30 @@ editavel(TEXTO4, 'dois', 'tipos_dois', 'teste-tipos', '4 tipos · comum', 'Dois 
 editavel(TEXTO4, 'nenhum', 'tipos_nenhum', 'teste-tipos', '4 tipos · comum', 'Nenhum tipo forte');
 editavel(TEXTO4, 'estudo', 'tipos_estudo', 'teste-tipos', '4 tipos · comum', 'O estudo (escrito)');
 
+// ---------- ESCADA (07/12): livowa.com/escada, funil teste-escada (idade do condicionamento, conta do HUNT).
+// A mensagem com o resultado serve à variante B (ela pediu o resultado pela conversa) e, na A, de base para a resposta.
+// Números só os da conta (tarefas/escada-vo2/pesquisa.md); sem promessa; editáveis nos Ajustes (teste: Escada).
+const ESCADA = {
+  resultado:'Oi, {nome}, aqui é o Lucca. O resultado do seu teste da escada: a idade do seu condicionamento deu {idade_cond} anos, e você tem {idade}. {comparacao}\nO seu fôlego estimado (VO₂ máx) ficou em {vo2}; a média para a sua idade é {media}.\nÉ uma estimativa pela conta do estudo norueguês, não é exame. Mas é o número que mais muda com o que a gente faz no dia a dia.\nQuer que eu te diga por onde começar no seu caso?',
+  estudo:'Por que esse número importa: na Noruega, acompanharam 37 mil pessoas por 24 anos. Quem tinha o condicionamento estimado mais baixo morreu mais cedo, principalmente de doença do coração (Nes, Med Sci Sports Exerc, 2014).',
+};
+function classificaEscada(d){
+  const r = d.respostas || {}, ic = d.idade_cond, id = d.idade ?? r.idade, dif = d.dif ?? (ic != null && id != null ? ic - id : null);
+  const comparacao = dif == null ? '' : dif > 0 ? `São ${dif} anos acima da sua idade.` : dif < 0 ? `São ${-dif} anos abaixo da sua idade, um ótimo sinal.` : 'Igual à sua idade.';
+  const fmt = v => v == null ? null : String(Math.round(+v));
+  return { teste:'quiz-escada', faixa:null, titulo:'Teste da escada', simples:ic != null ? `Condicionamento de ${ic} anos (tem ${id})` : 'Idade não calculada',
+    refazer:false, cor:dif != null && dif > 0 ? 'meh' : 'ok',
+    vars:{ idade_cond:ic ?? null, idade:id ?? null, comparacao, vo2:fmt(d.vo2), media:fmt(d.media) }, variante:d.variante || 'a' };
+}
+function mensagensEscada(c){
+  if (c.vars.idade_cond == null) return [];
+  return [{ ordem:1, rotulo:c.variante === 'b' ? 'O resultado (ela pediu pela conversa)' : 'O resultado, com a conta', quando:c.variante === 'b' ? 'Mandar no Direct, logo que ela escrever' : 'Se quiser escrever em vez do áudio', texto:ESCADA.resultado },
+          { ordem:3, rotulo:'O estudo (escrito)', quando:'Depois do resultado', texto:ESCADA.estudo }];
+}
+NOME_TESTE['quiz-escada'] = 'Teste da escada';
+editavel(ESCADA, 'resultado', 'escada_resultado', 'teste-escada', 'Escada', 'O resultado');
+editavel(ESCADA, 'estudo', 'escada_estudo', 'teste-escada', 'Escada', 'O estudo (escrito)');
+
 return {
   T, T2, REF, preencher, pedacos, NOME_TESTE,
   textos:TEXTOS, texto:c => POR_CHAVE.get(c), ligar:f => { ler = f; }, editavel,
@@ -930,6 +954,7 @@ return {
   'quiz-longevidade':{ classifica:() => ({ teste:'quiz-longevidade', faixa:null, titulo:'Quiz da longevidade', simples:'As respostas dela', refazer:false, cor:'ok', vars:{} }), mensagens:() => [], atalhos:[] },
   'quiz-emagrecimento':{ classifica:() => ({ teste:'quiz-emagrecimento', faixa:null, titulo:'Teste do emagrecimento', simples:'As respostas dela', refazer:false, cor:'ok', vars:{} }), mensagens:() => [], atalhos:[] },
   'quiz-tipos':{ classifica:classificaTipos, mensagens:mensagensTipos, atalhos:[] },   // 22/11
+  'quiz-escada':{ classifica:classificaEscada, mensagens:mensagensEscada, atalhos:[] },   // 07/12
   'pele-idade':{ classifica:classificaPeleIdade, mensagens:mensagensPeleIdade, atalhos:atalhosPeleIdade, caso:CASO_PI, futuro:FUTURO_PI, v3:V3_PI, nutrir:nutrirPI, conversa:CONVERSA_PI },
 };
 })();

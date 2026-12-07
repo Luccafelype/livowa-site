@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f5f2">
+<title>Teste: qual é a idade real do seu condicionamento? · Dr. Lucca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="escada.css?v=1">
+</head>
+<body>
+<!-- livowa.com/escada (07/12/2026) · teste da ESCADA: idade do condicionamento pela conta sem exercício do estudo HUNT
+     (Noruega). Vídeo do Lucca: "Comenta ESCADA que eu te mando". Conta, fontes e limites:
+     livowa-empresa/tarefas/escada-vo2.md e tarefas/escada-vo2/pesquisa.md. Molde visual e de fechamento: /tipos/ (= /pele/ v2).
+     A/B do fim (ideia do Lucca, 07/12): A = resultado na tela; B = resultado pela conversa (a pessoa manda a mensagem
+     e recebe o resultado no Direct). B só liga com B_LIGADO no app.js. -->
+<div class="app">
+  <div class="top" id="top">
+    <button class="back" id="back" type="button" aria-label="Voltar">←</button>
+    <div class="barra" id="barra" aria-hidden="true">
+      <div class="b-trilho"><i data-sec="0"><b></b></i><i data-sec="1"><b></b></i><i data-sec="2"><b></b></i></div>
+    </div>
+  </div>
+
+  <!-- capa = 1ª pergunta (sexo: a conta é separada por sexo) -->
+  <section class="screen capa" data-s="capa">
+    <div class="medico-mini"><img src="/assets/img/dr-lucca-avatar.jpg" alt="" width="40" height="40"><span class="nota">Dr. Lucca Marques · Médico · CRM-GO 33.990</span></div>
+    <p class="etq">Teste · 2 minutos</p>
+    <h1>Descubra a idade real do seu condicionamento</h1>
+    <p>Para começar, você é:</p>
+    <div class="opts duas" data-q="sexo">
+      <button type="button" class="opt grande" data-v="f">Mulher</button>
+      <button type="button" class="opt grande" data-v="m">Homem</button>
+    </div>
+  </section>
+
+  <section class="screen q" data-s="idade" hidden>
+    <h2>Quantos anos você tem?</h2>
+    <div class="wheelbox"><label id="l-idade" class="sr">Sua idade</label><div class="wheel-wrap"><div class="wheel" id="w-idade" tabindex="0" role="listbox" aria-labelledby="l-idade" aria-describedby="un-idade"></div><span class="un" id="un-idade">anos</span></div></div>
+  </section>
+
+  <section class="screen q" data-s="nome" hidden>
+    <h2>Como o Dr. Lucca pode te chamar no seu resultado?</h2>
+    <label class="campo"><span class="sr">Seu primeiro nome</span>
+      <input id="nome" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" maxlength="40" placeholder="Seu primeiro nome"></label>
+  </section>
+
+  <!-- interstício: o estudo (Nes 2014, resumo no PubMed: 37.112 pessoas do HUNT1, 24 anos; associação mais forte com morte
+       cardiovascular, e só em quem tinha menos de 60 anos). Sem "acertou quem ia morrer": é associação. -->
+  <section class="screen q inter" data-s="estudo" hidden>
+    <h2><span class="nm"></span>fôlego também tem idade.</h2>
+    <div class="cartao prova">
+      <p class="num">37 mil noruegueses acompanhados por 24 anos.</p>
+      <p>Quem tinha o condicionamento estimado mais baixo morreu mais cedo, principalmente de doença do coração.</p>
+    </div>
+    <p>A conta usa só o que você já sabe: idade, cintura, batimento em repouso e quanto você se mexe.</p>
+    <p class="nota">Fonte: Nes et al., Med Sci Sports Exerc 2014 · estudo HUNT, Noruega</p>
+  </section>
+
+  <section class="screen q" data-s="cintura" hidden>
+    <h2><span class="nm"></span>qual é a medida da sua cintura?</h2>
+    <p class="nota">Na altura do umbigo, sem encolher a barriga. Sem fita métrica: passe um barbante e meça na régua. Pode ser aproximado.</p>
+    <div class="wheelbox"><label id="l-cintura" class="sr">Sua cintura</label><div class="wheel-wrap"><div class="wheel" id="w-cintura" tabindex="0" role="listbox" aria-labelledby="l-cintura" aria-describedby="un-cintura"></div><span class="un" id="un-cintura">cm</span></div></div>
+  </section>
+
+  <section class="screen q" data-s="fc" hidden>
+    <h2>Qual é o seu batimento em repouso?</h2>
+    <p class="nota">Sentad<span class="ao">a</span>, depois de alguns minutos parad<span class="ao">a</span>. Se o seu relógio mede, use o número dele.</p>
+    <div class="wheelbox"><label id="l-fc" class="sr">Batimentos por minuto</label><div class="wheel-wrap"><div class="wheel" id="w-fc" tabindex="0" role="listbox" aria-labelledby="l-fc" aria-describedby="un-fc"></div><span class="un" id="un-fc">por min</span></div></div>
+  </section>
+
+  <!-- medir o pulso com o relógio da página (30 s × 2, o método que a NTNU indica) -->
+  <section class="screen q" data-s="pulso" hidden>
+    <h2>Vamos medir agora</h2>
+    <p class="dica">Sente e fique parad<span class="ao">a</span> por um minuto. Ponha dois dedos no pulso, logo abaixo do polegar, ou no pescoço, ao lado da garganta. Toque em Começar e conte as batidas até o relógio parar.</p>
+    <div class="pulso" id="pulso-rel">
+      <span class="relogio" id="relogio">30</span>
+      <button type="button" class="btn" id="pulso-ir">Começar</button>
+    </div>
+    <div id="pulso-conta" hidden>
+      <h2>Quantas batidas você contou?</h2>
+      <div class="wheelbox"><label id="l-conta" class="sr">Batidas em 30 segundos</label><div class="wheel-wrap"><div class="wheel" id="w-conta" tabindex="0" role="listbox" aria-labelledby="l-conta" aria-describedby="un-conta"></div><span class="un" id="un-conta">batidas</span></div></div>
+    </div>
+  </section>
+
+  <!-- quanto se mexe: as 3 perguntas da calculadora (frequência × duração × intensidade) -->
+  <section class="screen q" data-s="freq" hidden>
+    <h2>Quantas vezes por semana você faz exercício?</h2>
+    <p class="nota">Caminhada rápida, academia, bicicleta, dança, esporte…</p>
+    <div class="opts" data-q="freq">
+      <button type="button" class="opt" data-v="0">Quase nunca</button>
+      <button type="button" class="opt" data-v="1">1 vez por semana</button>
+      <button type="button" class="opt" data-v="2">2 a 3 vezes</button>
+      <button type="button" class="opt" data-v="3">Quase todo dia</button>
+    </div>
+  </section>
+
+  <section class="screen q" data-s="dur" hidden>
+    <h2>Quanto tempo dura, em média?</h2>
+    <div class="opts" data-q="dur">
+      <button type="button" class="opt" data-v="1">Menos de 30 minutos</button>
+      <button type="button" class="opt" data-v="1.5">30 minutos ou mais</button>
+    </div>
+  </section>
+
+  <section class="screen q" data-s="int" hidden>
+    <h2>E como você fica durante o exercício?</h2>
+    <div class="opts" data-q="int">
+      <button type="button" class="opt" data-v="1">Leve: respiro normal, quase não suo</button>
+      <button type="button" class="opt" data-v="5">Fico ofegante e suo</button>
+      <button type="button" class="opt" data-v="10">Chego perto do meu limite</button>
+    </div>
+  </section>
+
+  <section class="screen q" data-s="incomodo" hidden>
+    <h2>O que mais te incomoda hoje?</h2>
+    <div class="opts" data-q="incomodo">
+      <button type="button" class="opt" data-v="escada">Canso fácil na escada ou na subida</button>
+      <button type="button" class="opt" data-v="disposicao">Falta disposição no dia a dia</button>
+      <button type="button" class="opt" data-v="coracao">Quero cuidar do coração</button>
+      <button type="button" class="opt" data-v="voltar">Quero voltar a me exercitar</button>
+      <button type="button" class="opt" data-v="viver">Quero viver mais e melhor</button>
+    </div>
+  </section>
+
+  <section class="screen c" data-s="carregando" hidden>
+    <div class="prog"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="tr"/><circle cx="60" cy="60" r="52" class="pr" id="prog-c"/></svg><b id="prog-pct">0%</b></div>
+    <h2 id="prog-tit" aria-live="polite">Lendo as suas respostas…</h2>
+    <div class="dots" id="prog-dots"><i class="on"></i><i></i><i></i><i></i></div>
+  </section>
+
+  <!-- A: resultado na tela (a idade do condicionamento, as duas idades, o fôlego × a média) + cartão verde -->
+  <section class="screen res" data-s="resultado" hidden>
+    <div class="cartao r-idade" id="r-idade"></div>
+    <div class="cartao" id="r-folego"></div>
+    <div class="cartao r-ponte" id="r-ponte">
+      <div class="medico-mini"><img src="/assets/img/dr-lucca-avatar.jpg" alt="" width="40" height="40"><span class="nota">Dr. Lucca Marques · Médico · CRM-GO 33.990</span></div>
+      <h2 id="r-ponte-tit">Quer baixar a idade do seu condicionamento?</h2>
+      <p class="r-ponte-txt" id="r-ponte-txt">O Dr. Lucca analisa as suas respostas e te diz por onde começar, sem custo.</p>
+      <a class="btn ico" id="r-cta" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M3.6 20.4l1.2-4.1a8.4 8.4 0 1 1 3.1 3z"/><path fill="currentColor" d="M9.3 7.6c.3 0 .5 0 .7.5l.8 1.8c.1.3 0 .5-.1.7l-.6.7c-.1.1-.2.3 0 .5a6.4 6.4 0 0 0 3 2.6c.2.1.4.1.5-.1l.7-.9c.2-.2.4-.2.6-.1l1.8.9c.2.1.4.2.4.4 0 .7-.3 1.4-.9 1.8-.7.4-1.6.5-2.6.1a9.6 9.6 0 0 1-5-4.6c-.5-1-.6-2-.1-2.8.3-.6.6-.8.8-.8z"/></svg><span id="r-cta-txt">Quero saber por onde começar</span></a>
+      <a class="link-alt" id="cta-dm" href="https://ig.me/m/dr.luccamarques"><span>ou pelo Direct do Instagram</span></a>
+    </div>
+    <p class="nota" id="r-fonte"></p>
+  </section>
+
+  <!-- B: o resultado vai pela conversa (só com B_LIGADO). Direct em 1º (ideia dele: começa a conversa no Instagram) -->
+  <section class="screen res" data-s="trava" hidden>
+    <div class="cartao r-ponte trava">
+      <div class="cadeado" aria-hidden="true">✓</div>
+      <h2 id="t-tit">O seu resultado está pronto</h2>
+      <p class="r-ponte-txt">O Dr. Lucca te manda a idade do seu condicionamento no Direct, com o que ela quer dizer para você.</p>
+      <a class="btn" id="t-dm" href="https://ig.me/m/dr.luccamarques">Receber meu resultado no Direct</a>
+      <a class="link-alt" id="t-wa" href="#" target="_blank" rel="noopener"><span>ou no WhatsApp</span></a>
+    </div>
+    <p class="nota">Estimativa pela conta do estudo HUNT (Noruega), não é exame.</p>
+  </section>
+
+<div class="cta" id="cta-bar"><div>
+    <button class="btn" id="cta" type="button">Continuar</button>
+    <button class="link-alt" id="cta-2" type="button" hidden></button>
+  </div></div>
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"><b>Mensagem copiada</b>É só colar no Direct: toque e segure na caixa de mensagem e escolha Colar.</div>
+  <div class="aviso-dm" id="aviso-dm" hidden role="alertdialog" aria-live="assertive"><div>
+    <b id="aviso-tit">Mande esta mensagem no Direct</b>
+    <q id="aviso-msg">Oi, Dr. Lucca! Meu código é LV-0000</q>
+    <span id="aviso-txt">Toque e segure na mensagem, escolha Copiar e cole no Direct.</span>
+    <a class="btn" id="aviso-link" href="https://ig.me/m/dr.luccamarques">Abrir o Direct</a>
+  </div></div>
+</div>
+<script defer src="/assets/js/ponte.js?v=2"></script>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>
