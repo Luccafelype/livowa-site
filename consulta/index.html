@@ -519,7 +519,7 @@ main > .cab-app .abas{order:3;flex:1 1 100%;margin:0}
   #lista .espera-h{margin:0;padding:14px 14px 8px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--m);border-bottom:1px solid var(--l);background:var(--bg)}
   #lista .f-testes{margin:10px auto}
   /* a linha da tabela */
-  .l-cab,.lc{display:grid;align-items:center;column-gap:12px;grid-template-columns:minmax(140px,1.1fr) 70px minmax(116px,1fr) minmax(140px,1.4fr) minmax(96px,.8fr) 136px 144px 232px;
+  .l-cab,.lc{display:grid;align-items:center;column-gap:12px;grid-template-columns:minmax(140px,1.1fr) 70px minmax(116px,1fr) minmax(140px,1.4fr) minmax(96px,.8fr) 136px 144px 190px;
     grid-template-areas:"quem teste res inc orig et t bt"}
   .l-cab{position:sticky;top:0;z-index:2;padding:9px 14px;background:var(--s);border-bottom:1px solid var(--l);font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--m)}
   .h-quem{grid-area:quem}.h-teste{grid-area:teste}.h-res{grid-area:res}.h-inc{grid-area:inc}.h-orig{grid-area:orig}.h-et{grid-area:et}.h-t{grid-area:t}.h-bt{grid-area:bt}
@@ -557,7 +557,16 @@ main > .cab-app .abas{order:3;flex:1 1 100%;margin:0}
   .lc .c-orig{grid-area:orig;display:flex;flex-direction:column;font-size:.85rem;color:var(--fg);min-width:0}
   .lc .l-orig{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lc .l-canal{display:block;color:var(--m);font-size:.78rem;white-space:nowrap}
-  .lc .c-et{grid-area:et;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+  .lc .c-et{grid-area:et;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;overflow:hidden}
+  /* 14/12 (print do Lucca: "sobreposição"): "Recebimento confirmado" é mais largo que a coluna; o selo quebra em 2 linhas */
+  .lc .c-et .l-et{white-space:normal;max-width:100%;line-height:1.25;padding:2px 7px}
+  /* 14/12 (Lucca: "para que serve esse código?"): na lista do Mac o LV some quando há nome; fica no painel e na busca */
+  .lc .c-quem .l-cod{display:none}
+  .lc .c-quem{overflow:hidden}
+  .lc .c-quem .l-ig{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.78rem}
+  /* no Mac a linha inteira abre o lead: o ⋯ sobra (no celular ele fica) */
+  .lc .l-mais{display:none}
+  .lc .l-acao{flex:1}
   .lc .l-nota{max-width:100%;font-size:.78rem}
   .lc .c-t{grid-area:t;margin:0;align-items:flex-start}
   .lc .l-t{font-size:.88rem}
@@ -570,7 +579,7 @@ main > .cab-app .abas{order:3;flex:1 1 100%;margin:0}
   .lc .l-faixa{grid-column:1/-1;margin-top:6px}
   /* tela menor: a origem some primeiro */
   @container (max-width:1120px){
-    .l-cab,.lc{grid-template-columns:minmax(130px,1.1fr) 70px minmax(110px,1fr) minmax(130px,1.3fr) 140px 140px 200px;grid-template-areas:"quem teste res inc et t bt"}
+    .l-cab,.lc{grid-template-columns:minmax(120px,1.1fr) 70px minmax(110px,1fr) minmax(120px,1.3fr) 136px 136px 184px;grid-template-areas:"quem teste res inc et t bt"}
     .lc .c-orig,.l-cab .h-orig{display:none}
   }
   /* com o painel aberto: linha compacta em 2 andares, a ação fica no topo do painel */
@@ -586,6 +595,7 @@ main > .cab-app .abas{order:3;flex:1 1 100%;margin:0}
     .lc .c-inc .l2 + .l-quer::before{content:'· '}
     .lc .c-res{flex-direction:row;gap:6px;justify-content:flex-end;font-size:.8rem;color:var(--m);text-align:right;max-width:220px}
     .lc .c-res .l-res2::before{content:'· '}
+    .lc .c-et .l-et{white-space:nowrap}
     .lc .c-t{align-items:flex-end}
     /* sem o painel (janela de ~1000 a 1300 px): a ação continua na linha */
     main:not(.split) .lc{grid-template-columns:minmax(0,1fr) auto auto 190px;grid-template-areas:"quem et t bt" "inc inc res bt"}
