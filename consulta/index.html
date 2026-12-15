@@ -519,8 +519,15 @@ main > .cab-app .abas{order:3;flex:1 1 100%;margin:0}
   #lista .espera-h{margin:0;padding:14px 14px 8px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--m);border-bottom:1px solid var(--l);background:var(--bg)}
   #lista .f-testes{margin:10px auto}
   /* a linha da tabela */
-  .l-cab,.lc{display:grid;align-items:center;column-gap:12px;grid-template-columns:minmax(140px,1.1fr) 70px minmax(116px,1fr) minmax(140px,1.4fr) minmax(96px,.8fr) 136px 144px 190px;
-    grid-template-areas:"quem teste res inc orig et t bt"}
+  .l-cab,.lc{display:grid;align-items:center;column-gap:12px;grid-template-columns:minmax(150px,1.2fr) 70px minmax(120px,1fr) minmax(160px,1.5fr) 140px 120px 190px;
+    grid-template-areas:"quem teste res inc et t bt"}
+  #lista.um-teste .l-cab,#lista.um-teste .lc{grid-template-columns:minmax(150px,1.2fr) minmax(120px,1fr) minmax(160px,1.5fr) 140px 120px 190px;grid-template-areas:"quem res inc et t bt"}
+  #lista.um-teste .l-teste,#lista.um-teste .h-teste{display:none}
+  #lista .lc .c-orig,#lista .lc .l-chegou{display:none}
+  main > .cab-app #t-cod{display:none}
+  .lc .l-n{font-size:.72rem;font-weight:700;color:var(--w);background:var(--w2);border-radius:999px;padding:0 7px;order:6}
+  .p-outros{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:.84rem;color:var(--m)}
+  .p-outros button{background:var(--s);color:var(--fg);border:1px solid var(--l);border-radius:999px;padding:2px 10px;font:600 .8rem ui-monospace,monospace}
   .l-cab{position:sticky;top:0;z-index:2;padding:9px 14px;background:var(--s);border-bottom:1px solid var(--l);font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--m)}
   .h-quem{grid-area:quem}.h-teste{grid-area:teste}.h-res{grid-area:res}.h-inc{grid-area:inc}.h-orig{grid-area:orig}.h-et{grid-area:et}.h-t{grid-area:t}.h-bt{grid-area:bt}
   .lc{display:grid;margin:0;border:0;border-bottom:1px solid var(--l);border-radius:0;padding:6px 14px;min-height:50px;background:transparent}
@@ -579,13 +586,13 @@ main > .cab-app .abas{order:3;flex:1 1 100%;margin:0}
   .lc .l-faixa{grid-column:1/-1;margin-top:6px}
   /* tela menor: a origem some primeiro */
   @container (max-width:1120px){
-    .l-cab,.lc{grid-template-columns:minmax(120px,1.1fr) 70px minmax(110px,1fr) minmax(120px,1.3fr) 136px 136px 184px;grid-template-areas:"quem teste res inc et t bt"}
-    .lc .c-orig,.l-cab .h-orig{display:none}
+    .l-cab,.lc{grid-template-columns:minmax(120px,1.1fr) 64px minmax(100px,1fr) minmax(120px,1.3fr) 136px 110px 180px;grid-template-areas:"quem teste res inc et t bt"}
+    #lista.um-teste .l-cab,#lista.um-teste .lc{grid-template-columns:minmax(120px,1.1fr) minmax(100px,1fr) minmax(120px,1.3fr) 136px 110px 180px;grid-template-areas:"quem res inc et t bt"}
   }
   /* com o painel aberto: linha compacta em 2 andares, a ação fica no topo do painel */
   @container (max-width:900px){
     .l-cab{display:none}
-    .lc{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"quem et t" "inc inc res";row-gap:2px;min-height:0;padding:9px 12px}
+    #lista .lc,#lista.um-teste .lc{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"quem et t" "inc inc res";row-gap:2px;min-height:0;padding:9px 12px}
     .lc .c-quem{align-items:baseline;gap:0 8px}
     .lc .c-quem::before{display:none}
     .lc .l-teste,.lc .c-orig,.lc .l-bt,.lc .l-chegou,.lc .l-nota{display:none}
@@ -598,7 +605,7 @@ main > .cab-app .abas{order:3;flex:1 1 100%;margin:0}
     .lc .c-et .l-et{white-space:nowrap}
     .lc .c-t{align-items:flex-end}
     /* sem o painel (janela de ~1000 a 1300 px): a ação continua na linha */
-    main:not(.split) .lc{grid-template-columns:minmax(0,1fr) auto auto 190px;grid-template-areas:"quem et t bt" "inc inc res bt"}
+    main:not(.split) #lista .lc,main:not(.split) #lista.um-teste .lc{grid-template-columns:minmax(0,1fr) auto auto 190px;grid-template-areas:"quem et t bt" "inc inc res bt"}
     main:not(.split) .lc .l-bt{display:flex}
   }
   /* o painel do lead */
@@ -622,7 +629,7 @@ main > .cab-app .abas{order:3;flex:1 1 100%;margin:0}
   main.split #gestao,main.split #out{max-width:760px}
   /* lista bem estreita: nome, etapa e tempo (vem depois das outras regras de largura) */
   @container (max-width:380px){
-    .lc{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"quem t" "et et"}
+    #lista .lc,#lista.um-teste .lc{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"quem t" "et et"}
     .lc .c-inc,.lc .c-res,.lc .l-cod,.lc .l-ig{display:none}
     .lc .c-et{flex-direction:row}
   }
@@ -787,6 +794,17 @@ const MAIN = document.querySelector('main');
 const LARGO = matchMedia('(min-width: 1000px)');
 const semAcento = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const casaBusca = l => !BUSCA || [nomeLead(l), l.instagram, l.codigo].some(x => semAcento(x).includes(BUSCA));
+// 15/12 (print do Lucca: a mesma pessoa em 2-3 linhas, ia confirmar 3 vezes): uma linha por PESSOA (mesmo @ ou mesmo lv).
+// Vale o teste mais novo; se ele está em Novo e um anterior já andou (confirmado, análise, conversa…), vale o que andou.
+const chavePessoa = l => l.instagram ? '@' + String(l.instagram).toLowerCase() : l.lv ? 'lv:' + l.lv : 'c:' + l.codigo;
+const ANDOU = ['audio', 'analisei', 'respondeu', 'conversa', 'faltou', 'nutrir', 'comprou'];
+function porPessoa(ls){
+  const g = new Map();
+  for (const l of ls){ const k = chavePessoa(l); if (!g.has(k)) g.set(k, []); g.get(k).push(l); }
+  return [...g.values()].map(xs => { const s = [...xs].sort((a, b) => new Date(b.chegou) - new Date(a.chegou));
+    let rep = s[0]; if (etapaDe(rep) === 'novo'){ const a = s.find(x => ANDOU.includes(etapaDe(x))); if (a) rep = a; }
+    rep._outros = s.filter(x => x !== rep).map(x => ({ c:x.codigo, chegou:x.chegou })); return rep; });
+}
 // atrasado = na fila e com o tempo em vermelho (o mesmo vermelho da coluna Tempo)
 const atrasado = l => { const et = etapaDe(l); return tempoCartao(l, et, true)[1] === 'tarde'; };
 const ORDEM_DE = { nome:l => semAcento(nomeLead(l) || l.codigo), teste:l => [...new Set((l.partes || []).map(TESTE_1))].join('+'), res:l => semAcento(resCurto(l)),
@@ -833,7 +851,7 @@ function resumo(l){
 }
 function desenhaCaixa(){
   if (!K) return semChave();
-  const reais = LEADS.filter(l => !ehTeste(l)), n = e => reais.filter(l => etapaDe(l) === e).length;
+  const reais = porPessoa(LEADS.filter(l => !ehTeste(l))), n = e => reais.filter(l => etapaDe(l) === e).length;
   const naFila = reais.filter(l => FILA.includes(etapaDe(l)) || naFilaV3(l));
   $('n-esperam').textContent = naFila.length; $('n-conversa').textContent = n('conversa'); $('n-nutrir').textContent = n('nutrir');
   const treino = LEADS.filter(ehTreino);
@@ -853,13 +871,14 @@ function desenhaCaixa(){
   if (ORD){ const k = ORDEM_DE[ORD.col], d = ORD.dir; xs.sort((a, b) => { const x = k(a), y = k(b); return (x < y ? -1 : x > y ? 1 : 0) * d; }); }
   // 14/12: no Mac, as vistas ficam numa coluna à esquerda, com a contagem de cada uma (no celular seguem os botões de cima)
   const vb = (f, t, q, cls) => `<button type="button" data-f="${f}" aria-pressed="${filtro === f}"${cls ? ` class="${cls}"` : ''}><span>${esc(t)}</span>${q != null ? `<b>${q}</b>` : ''}</button>`;
-  const nAtr = naFila.filter(atrasado).length;
-  $('vistas').innerHTML = vb('fila', 'Responder agora', naFila.length, 'v-fila') + (nAtr || filtro === 'atrasados' ? vb('atrasados', 'Atrasados', nAtr, 'v-atr') : '') + '<h3>Etapas</h3>'
-    + ETAPAS.map(([e, t]) => vb(e, t, n(e), n(e) ? '' : 'zero')).join('') + '<hr>' + vb('todos', 'Todos', reais.length)
-    + (treino.length || filtro === 'treino' ? vb('treino', 'Treino', treino.length) : '') + vb('testes', 'Tudo, com os testes', LEADS.length, 'zero');
+  // 15/12 (Lucca: "deixe os necessários"): sem Atrasados (o vermelho do tempo já diz), sem etapa vazia, testes só no link do fim
+  $('vistas').innerHTML = vb('fila', 'Responder agora', naFila.length, 'v-fila') + '<h3>Etapas</h3>'
+    + ETAPAS.filter(([e]) => n(e) || filtro === e).map(([e, t]) => vb(e, t, n(e))).join('') + '<hr>' + vb('todos', 'Todos', reais.length)
+    + (treino.length || filtro === 'treino' ? vb('treino', 'Treino', treino.length) : '');
   $('l-dica').textContent = BUSCA ? `${xs.length} com “${$('l-busca').value.trim()}”` : '';
   const hc = (col, t, cls) => ORDEM_DE[col] ? `<button type="button" class="${cls} h-ord" data-ord="${col}" aria-sort="${ORD?.col === col ? (ORD.dir > 0 ? 'ascending' : 'descending') : 'none'}">${t}${ORD?.col === col ? (ORD.dir > 0 ? ' ↑' : ' ↓') : ''}</button>` : `<span class="${cls}">${t}</span>`;
-  const CAB = `<div class="l-cab">${hc('nome', 'Lead', 'h-quem')}${hc('teste', 'Teste', 'h-teste')}${hc('res', 'Resultado', 'h-res')}${hc('inc', 'Incômodo · desejo', 'h-inc')}${hc('orig', 'Origem', 'h-orig')}${hc('et', 'Etapa', 'h-et')}${hc('t', 'Tempo', 'h-t')}<span class="h-bt">Próxima ação</span></div>`;
+  const CAB = `<div class="l-cab">${hc('nome', 'Lead', 'h-quem')}${hc('teste', 'Teste', 'h-teste')}${hc('res', 'Resultado', 'h-res')}${hc('inc', 'Incômodo · desejo', 'h-inc')}${hc('et', 'Etapa', 'h-et')}${hc('t', 'Tempo', 'h-t')}<span class="h-bt">Próxima ação</span></div>`;
+  $('lista').classList.toggle('um-teste', new Set(xs.map(l => [...new Set((l.partes || []).map(TESTE_1))].join('+'))).size <= 1);
   let h = xs.length ? CAB + xs.map(l => cartaoLead(l, filtro === 'fila' || filtro === 'treino' || filtro === 'atrasados')).join('')
     : `<p class="aviso">${BUSCA ? 'Ninguém com essa busca nesta vista.' : filtro === 'fila' ? 'Ninguém esperando você.' : filtro === 'treino' ? 'Nenhum lead de treino.' : filtro === 'todos' || filtro === 'testes' ? 'Nenhum lead nos últimos 30 dias.' : 'Ninguém nesta etapa.'}</p>`;
   // quem recebeu a análise e não respondeu: o toque do dia 1, 3 ou 7 (v3)
@@ -1042,7 +1061,8 @@ function cartaoLead(l, modo){
   const ap = temPele(l) ? apagaFoto(l) : '', apPerto = /apaga em [12] dias?$/.test(ap);
   const tag = ehTreino(l) ? '<span class="tag t">treino</span>' : antesDoCorte(l) ? '<span class="tag t">teste seu</span>' : ehTeste(l) ? '<span class="tag t">teste</span>' : '';
   const [res, res2] = resPartes(l), quer = querCurto(l), orig = origem(l.origem), canal = canalCurto(l);
-  const sub = (nm ? `<small class="l-cod">${esc(c)}</small>` : '') + (l.instagram ? `<small class="l-ig">@${esc(l.instagram)}</small>` : '');
+  const sub = (nm ? `<small class="l-cod">${esc(c)}</small>` : '') + (l.instagram ? `<small class="l-ig">@${esc(l.instagram)}</small>` : '')
+    + (l._outros?.length ? `<small class="l-n" title="${esc('Fez o teste ' + (l._outros.length + 1) + ' vezes: ' + [c, ...l._outros.map(x => x.c)].join(', '))}">${l._outros.length + 1} testes</small>` : '');
   return `<article class="lead lc${toque ? ' l-toque' : ''}${SEL === c ? ' sel' : ''}" data-c="${esc(c)}" data-et="${esc(et)}">
       <div class="l1"><span class="c-quem"><b class="l-nome">${esc(nm || c)}</b>${sub}${tag}${apPerto ? `<i class="l-apaga" role="img" aria-label="${esc(ap)}" title="${esc(ap)}"></i>` : ''}</span>${testes.length ? `<span class="l-teste">${esc(testes.join(' + '))}</span>` : ''}
         <span class="c-t"><span class="l-t${!toque && tCls ? ' ' + tCls : ''}" title="${esc('chegou ' + quando)}">${toque ? 'análise ' + esc(espera(l.atualizado_em)) : esc(tTxt)}</span><small class="l-chegou">chegou ${esc(quando)}</small></span></div>
@@ -1510,6 +1530,7 @@ function pCab(c){
   $('p-cab').innerHTML = `<div class="p-top"><div class="p-quem"><b>${esc(nm || c)}</b><small>${nm ? esc(c) : ''}${l.instagram ? ' · @' + esc(l.instagram) : ''}</small></div>
     <div class="p-nav"><button type="button" data-p="ant" title="Anterior (↑ ou k)" aria-label="Lead anterior"${i <= 0 ? ' disabled' : ''}>↑</button><button type="button" data-p="prox" title="Próximo (↓ ou j)" aria-label="Próximo lead"${i < 0 || i >= rows.length - 1 ? ' disabled' : ''}>↓</button><button type="button" data-p="largo" title="Alargar o painel" aria-label="Alargar o painel" aria-pressed="${MAIN.classList.contains('largo')}">⇔</button><button type="button" data-p="fechar" title="Fechar (Esc)" aria-label="Fechar o lead">✕</button></div></div>
     <div class="p-info">${testes.map(t => `<span class="l-teste">${esc(t)}</span>`).join('')}<span class="l-et e-${esc(et)}">${esc(NOME_ET[et] || et)}</span><span class="l-t${tCls ? ' ' + tCls : ''}">${esc(tTxt)}</span><span class="p-orig">${esc(origem(l.origem))}${canalCurto(l) ? ' · ' + esc(canalCurto(l)) : ''}</span></div>
+    ${l._outros?.length ? `<div class="p-outros">Outros testes dela: ${l._outros.map(x => `<button type="button" data-ver="${esc(x.c)}">${esc(x.c)} · ${esc(dataCurta(x.chegou))}</button>`).join('')}</div>` : ''}
     ${acao !== 'abrir' ? `<button type="button" class="l-acao p-acao" data-acao="${acao}" data-c="${esc(c)}">${esc(rot)}</button>` : ''}`;
 }
 // no Mac: ↑/↓ (ou k/j) anda na lista; Enter abre; Esc fecha o painel; / vai para a busca
@@ -2210,8 +2231,9 @@ function kitCorpoPI(i, b, K, c, atalho){
     const dt = feito ? dataPasso(codigoAtual, n) : '';
     return `<details class="passo${agora ? ' agora' : ''}${feito ? ' feito' : ''}" data-p="${n}"${agora ? ' open' : ''}><summary><span class="kit-n" aria-hidden="true">${n}</span>${esc(tit)}${dica ? `<span class="kit-dica" title="${esc(dica)}" aria-label="${esc(dica)}">?</span>` : ''}<small>${agora ? 'agora' : feito ? 'feito' + (dt ? ' ' + dt : '') : ''}</small></summary><div>${corpo}</div></details>`; };
   // 1 · áudio antes
+  // 15/12 (Lucca: "deixe os necessários"): o texto e o marcar; a fala do áudio (gravada uma vez) fica fechada; sem a dica
   h += passo(1, 'Confirmar recebimento', kitMsg(V3.audioTexto, i, { rotulo:'Texto' })
-    + kitMsg(V3.audioFala, i, { raw:true, rotulo:'Fala do áudio', quando:'Grave uma vez e reenvie sempre o mesmo' }) + `<p class="kit-sub">${esc(V3.audioDica)}</p>` + marca('audio', 'Marcar: recebimento confirmado'));
+    + `<details class="pi-mais"><summary>Fala do áudio (você grava uma vez)</summary><div>${kitMsg(V3.audioFala, i, { raw:true, rotulo:'Fala do áudio' })}</div></details>` + marca('audio', 'Marcar: recebimento confirmado'));
   // 2 · gravar a análise
   const fotos = telasKit(b), resp = window.ROTEIRO?.respostaDe(codigoAtual) || '';
   // braço, pernas e pele2: os textos do kit de antes (referência, "por que importa", mensagens da ficha) num fechado, só por escrito
