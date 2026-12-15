@@ -435,22 +435,206 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   .react-fala{font-size:1.08rem}
   .react-nav{padding:8px 14px 12px}
 }
+
+/* ===== 14/12 (Lucca: "coluna enorme e cheia com cards enormes… mal aproveitamento da tela… pouca informação prévia") =====
+   Inspirado em CRMs reais (tarefas/crm-layout/): no Mac, vistas com contagem à esquerda (Front, HubSpot, Intercom), lista
+   densa em tabela com informação de antemão (Pipedrive, Attio, HubSpot) e o lead num painel à direita sem perder a lista
+   (HubSpot preview, Front, Chatwoot). No celular, o cartão de antes, mais baixo e com uma linha a mais de informação. */
+main > .cab-app{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:12px}
+main > .cab-app h1{flex:1;margin:0}
+main > .cab-app .tema{order:2}
+main > .cab-app .abas{order:3;flex:1 1 100%;margin:0}
+.vistas{display:none}
+.l-barra{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+#l-busca{flex:1;min-width:0;font:500 .95rem system-ui;letter-spacing:0;text-transform:none;padding:9px 12px;border-radius:10px}
+.l-dica{color:var(--m);font-size:.82rem;white-space:nowrap}
+.l-cab{display:none}
+.lc .c-quem{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;min-width:0}
+.lc .l-ig{color:var(--m);font-size:.8rem}
+.lc .c-t{margin-left:auto;display:inline-flex;flex-direction:column;align-items:flex-end}
+.lc .l-t{margin-left:0}
+.lc .l-chegou{display:none}
+.lc .c-inc{color:var(--m);font-size:.92rem;margin-top:2px}
+.lc .c-inc .l2{color:inherit;font-size:inherit;margin:0}
+.lc .c-inc .l-quer{font-size:inherit}
+.lc .c-inc .l2 + .l-quer::before{content:' · '}
+.lc .l-vazio{display:none}
+.lc{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:0}
+.lc .l1{flex:1 1 100%}
+.lc .c-inc{flex:1 1 100%;order:2}
+.lc .c-res,.lc .c-orig,.lc .c-et{order:3;font-size:.8rem;color:var(--m);margin-top:3px}
+.lc .c-res .l-res2::before{content:' · '}
+.lc .c-orig::before,.lc .c-et::before{content:'\00a0·\00a0'}
+.lc .c-et{display:inline-flex;align-items:baseline;gap:6px;min-width:0}
+.lc .l-bt{flex:1 1 100%;order:4}
+.lc .l-faixa{flex:1 1 100%;order:5}
+.lc .l-canal{display:none}
+.lc .l-nota{font-size:.8rem;color:var(--m);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:12em}
+.l-et{font-size:.78rem;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--bg);border:1px solid var(--l);color:var(--fg);white-space:nowrap}
+.l-et.e-novo{background:var(--w2);border-color:transparent;color:var(--w)}
+.l-et.e-audio,.l-et.e-analisei{background:var(--s);color:var(--m)}
+.l-et.e-respondeu,.l-et.e-conversa{background:var(--a2);border-color:transparent;color:var(--a)}
+.l-et.e-comprou{background:var(--a);border-color:transparent;color:var(--on-a)}
+.l-et.e-faltou{background:var(--r2);border-color:transparent;color:var(--r)}
+.l-et.e-nao_quis,.l-et.e-sumiu{color:var(--m);text-decoration:line-through;text-decoration-thickness:1px}
+.lc{padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.lc .l-bt{margin-top:8px}
+.lc .l-acao{min-height:42px;font-size:.98rem}
+.lc .l-mais{min-height:42px;width:46px}
+.lc.sel{border-color:var(--a);box-shadow:inset 3px 0 0 var(--a)}
+.p-cab:empty{display:none}
+
+@media (min-width:1000px){
+  main{max-width:none;padding:14px 20px 20px}
+  main > .cab-app{flex-wrap:nowrap;gap:18px;margin-bottom:14px}
+  main > .cab-app h1{flex:none;font-size:1.25rem}
+  main > .cab-app .abas{order:1;flex:none;display:inline-flex;gap:2px;padding:3px;border-radius:12px}
+  main > .cab-app .abas button{padding:7px 16px;font-size:.9rem}
+  main > .cab-app .tema{margin-left:auto;width:36px;height:36px}
+  /* abas que não são a de Leads: coluna legível no meio, como antes */
+  main:not(.app) > section{max-width:760px;margin-inline:auto}
+  /* a aba Leads vira um app de tela inteira: cada parte rola sozinha */
+  main.app{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);overflow:hidden;padding-bottom:14px}
+  main.app > .cab-app{grid-column:1/-1}
+  main.app.split{grid-template-columns:minmax(0,1fr) minmax(540px,46%);column-gap:14px}
+  #caixa{min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:16px}
+  #caixa .conta,#caixa .filtro{display:none}
+  .vistas{display:flex;flex-direction:column;gap:1px;grid-row:1/span 2;overflow:auto;min-height:0;padding-right:2px}
+  .vistas h3{margin:14px 10px 4px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--m)}
+  .vistas hr{border:0;border-top:1px solid var(--l);margin:10px 6px}
+  .vistas button{display:flex;justify-content:space-between;align-items:center;gap:8px;background:none;color:var(--fg);font:500 .9rem system-ui;padding:7px 10px;border-radius:8px;text-align:left}
+  .vistas button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vistas button:hover{background:var(--s)}
+  .vistas button b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--m)}
+  .vistas button.zero{color:var(--m)}
+  .vistas button.v-fila{font-weight:700;font-size:.98rem}
+  .vistas button.v-fila b{color:var(--on-a);background:var(--w);border-radius:999px;padding:0 8px;min-width:24px;text-align:center}
+  .vistas button[aria-pressed="true"]{background:var(--a2);color:var(--a)}
+  .vistas button[aria-pressed="true"] b{color:var(--a)}
+  .vistas button.v-fila[aria-pressed="true"] b{color:var(--on-a)}
+  .l-barra{grid-column:2;margin-bottom:10px}
+  #l-busca{max-width:380px}
+  #lista{grid-column:2;min-height:0;overflow:auto;background:var(--s);border:1px solid var(--l);border-radius:12px;container-type:inline-size}
+  #lista > .aviso{margin:16px}
+  #lista .espera-h{margin:0;padding:14px 14px 8px;font-size:.82rem;letter-spacing:.04em;text-transform:uppercase;color:var(--m);border-bottom:1px solid var(--l);background:var(--bg)}
+  #lista .f-testes{margin:10px auto}
+  /* a linha da tabela */
+  .l-cab,.lc{display:grid;align-items:center;column-gap:12px;grid-template-columns:minmax(140px,1.1fr) 70px minmax(116px,1fr) minmax(140px,1.4fr) minmax(96px,.8fr) 136px 144px 232px;
+    grid-template-areas:"quem teste res inc orig et t bt"}
+  .l-cab{position:sticky;top:0;z-index:2;padding:9px 14px;background:var(--s);border-bottom:1px solid var(--l);font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--m)}
+  .h-quem{grid-area:quem}.h-teste{grid-area:teste}.h-res{grid-area:res}.h-inc{grid-area:inc}.h-orig{grid-area:orig}.h-et{grid-area:et}.h-t{grid-area:t}.h-bt{grid-area:bt}
+  .lc{display:grid;margin:0;border:0;border-bottom:1px solid var(--l);border-radius:0;padding:6px 14px;min-height:50px;background:transparent}
+  .l-cab .h-ord{all:unset;cursor:pointer;justify-self:start;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;border-radius:4px}
+  .l-cab .h-ord:hover,.l-cab .h-ord[aria-sort="ascending"],.l-cab .h-ord[aria-sort="descending"]{color:var(--fg)}
+  .l-cab .h-ord:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+  .vistas button.v-atr{padding-left:22px;font-size:.86rem}
+  .vistas button.v-atr b{color:var(--r)}
+  main.app.split.largo{grid-template-columns:minmax(360px,30%) minmax(0,1fr)}
+  main.split.largo .vistas{display:none}
+  main.split.largo #caixa{grid-template-columns:minmax(0,1fr)}
+  main.split.largo .l-barra,main.split.largo #lista{grid-column:1}
+  main.split.largo #gestao,main.split.largo #out{max-width:none}
+  .p-nav button[aria-pressed="true"]{background:var(--a2);color:var(--a);border-color:var(--a)}
+  .lc:hover{background:var(--bg)}
+  .lc.sel{background:var(--a2);box-shadow:inset 3px 0 0 var(--a)}
+  .lc .l1{display:contents}
+  .lc .c-quem{grid-area:quem;display:flex;flex-wrap:wrap;align-items:center;gap:1px 6px;min-width:0}
+  .lc .c-quem::before{content:'';flex-basis:100%;height:0;order:3}
+  .lc .c-quem .l-nome{order:1;font-size:.98rem;font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lc .c-quem .l-apaga{order:2}
+  .lc .c-quem .l-cod{order:4}.lc .c-quem .l-ig{order:5}.lc .c-quem .tag{order:6;font-size:.7rem;padding:0 6px}
+  .lc .l-teste{grid-area:teste;justify-self:start}
+  .lc .c-res{grid-area:res;display:flex;flex-direction:column;font-size:.88rem;color:var(--fg);min-width:0;margin:0}
+  .lc .c-res::before,.lc .c-orig::before,.lc .c-et::before,.lc .c-res .l-res2::before{content:none}
+  .lc .l-res{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lc .l-res2{color:var(--m);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lc .c-orig,.lc .c-et,.lc .c-inc{margin:0}
+  .lc .c-inc{grid-area:inc;display:flex;flex-direction:column;margin:0;min-width:0;font-size:.88rem}
+  .lc .c-inc .l2{color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lc .c-inc .l-quer{color:var(--m);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lc .c-inc .l2 + .l-quer::before{content:none}
+  .lc .l-vazio{display:inline;color:var(--l)}
+  .lc .c-orig{grid-area:orig;display:flex;flex-direction:column;font-size:.85rem;color:var(--fg);min-width:0}
+  .lc .l-orig{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lc .l-canal{display:block;color:var(--m);font-size:.78rem;white-space:nowrap}
+  .lc .c-et{grid-area:et;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+  .lc .l-nota{max-width:100%;font-size:.78rem}
+  .lc .c-t{grid-area:t;margin:0;align-items:flex-start}
+  .lc .l-t{font-size:.88rem}
+  .lc .l-chegou{display:block;color:var(--m);font-size:.75rem;white-space:nowrap}
+  .lc .l-t.data{white-space:normal;line-height:1.25}
+  .lc .c-t:has(.l-t.data) .l-chegou{display:none}
+  .lc .l-bt{grid-area:bt;margin:0;gap:6px}
+  .lc .l-acao{min-height:36px;padding:6px 10px;font-size:.84rem;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lc .l-mais{min-height:36px;width:38px;border-radius:9px;font-size:1.1rem}
+  .lc .l-faixa{grid-column:1/-1;margin-top:6px}
+  /* tela menor: a origem some primeiro */
+  @container (max-width:1120px){
+    .l-cab,.lc{grid-template-columns:minmax(130px,1.1fr) 70px minmax(110px,1fr) minmax(130px,1.3fr) 140px 140px 200px;grid-template-areas:"quem teste res inc et t bt"}
+    .lc .c-orig,.l-cab .h-orig{display:none}
+  }
+  /* com o painel aberto: linha compacta em 2 andares, a ação fica no topo do painel */
+  @container (max-width:900px){
+    .l-cab{display:none}
+    .lc{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"quem et t" "inc inc res";row-gap:2px;min-height:0;padding:9px 12px}
+    .lc .c-quem{align-items:baseline;gap:0 8px}
+    .lc .c-quem::before{display:none}
+    .lc .l-teste,.lc .c-orig,.lc .l-bt,.lc .l-chegou,.lc .l-nota{display:none}
+    .lc .c-inc{flex-direction:row;gap:6px;font-size:.84rem;color:var(--m)}
+    .lc .c-inc .l2{color:var(--m);flex:none;max-width:60%}
+    .lc .c-inc .l-quer{min-width:0}
+    .lc .c-inc .l2 + .l-quer::before{content:'· '}
+    .lc .c-res{flex-direction:row;gap:6px;justify-content:flex-end;font-size:.8rem;color:var(--m);text-align:right;max-width:220px}
+    .lc .c-res .l-res2::before{content:'· '}
+    .lc .c-t{align-items:flex-end}
+    /* sem o painel (janela de ~1000 a 1300 px): a ação continua na linha */
+    main:not(.split) .lc{grid-template-columns:minmax(0,1fr) auto auto 190px;grid-template-areas:"quem et t bt" "inc inc res bt"}
+    main:not(.split) .lc .l-bt{display:flex}
+  }
+  /* o painel do lead */
+  main.split #busca{min-height:0;overflow:auto;background:var(--bg);border-left:1px solid var(--l);padding:0 6px 24px 16px;overscroll-behavior:contain}
+  main.split #voltar,main.split #f{display:none}
+  .p-cab{position:sticky;top:0;z-index:3;background:var(--bg);padding:2px 0 12px;margin-bottom:6px;border-bottom:1px solid var(--l)}
+  main:not(.split) .p-cab{display:none}
+  .p-top{display:flex;align-items:flex-start;gap:10px}
+  .p-quem{flex:1;min-width:0;display:flex;flex-direction:column}
+  .p-quem b{font-size:1.3rem;line-height:1.2;overflow-wrap:anywhere}
+  .p-quem small{color:var(--m);font-family:ui-monospace,monospace;font-size:.8rem}
+  .p-nav{display:flex;gap:4px}
+  .p-nav button{width:34px;height:34px;padding:0;border-radius:8px;background:var(--s);color:var(--fg);border:1px solid var(--l);font-size:1rem}
+  .p-nav button:disabled{opacity:.35;cursor:default}
+  .p-info{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;font-size:.86rem}
+  .p-info .l-teste{font-size:.8rem;font-weight:600;color:var(--a);background:var(--a2);border-radius:999px;padding:1px 8px}
+  .p-info .l-t{color:var(--m)}
+  .p-info .l-t.tarde{color:var(--r);font-weight:700}.p-info .l-t.rapido{color:var(--a);font-weight:700}.p-info .l-t.medio{color:var(--w);font-weight:700}.p-info .l-t.data{color:var(--fg);font-weight:600}
+  .p-orig{color:var(--m)}
+  .p-acao{margin-top:10px;width:100%;min-height:42px}
+  main.split #gestao,main.split #out{max-width:760px}
+  /* lista bem estreita: nome, etapa e tempo (vem depois das outras regras de largura) */
+  @container (max-width:380px){
+    .lc{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"quem t" "et et"}
+    .lc .c-inc,.lc .c-res,.lc .l-cod,.lc .l-ig{display:none}
+    .lc .c-et{flex-direction:row}
+  }
+}
 </style>
 </head>
 <body>
-<main>
-  <div class="topo"><h1 id="tit">CRM</h1><button type="button" class="tema" id="tema" aria-label="Usar o modo escuro"></button></div>
+<main class="app">
+  <div class="topo cab-app"><h1 id="tit">CRM</h1>
   <div class="abas" role="tablist">
     <button role="tab" id="t-caixa" aria-selected="true">Leads</button>
     <button role="tab" id="t-cod" aria-selected="false">Código</button>
     <button role="tab" id="t-portas" aria-selected="false">Portas</button>
     <button role="tab" id="t-funil" aria-selected="false">Funil</button>
     <button role="tab" id="t-ajustes" aria-selected="false">Ajustes</button>
-  </div>
+  </div><button type="button" class="tema" id="tema" aria-label="Usar o modo escuro"></button></div>
 
   <section id="caixa">
+    <nav class="vistas" id="vistas" aria-label="Vistas"></nav>
     <div class="conta tres"><div><b id="n-esperam">–</b><span>esperam você</span></div><div><b id="n-conversa">–</b><span>em conversa</span></div><div><b id="n-nutrir">–</b><span>em nutrição</span></div></div>
     <div class="filtro" id="filtro" role="group" aria-label="Filtro"></div>
+    <div class="l-barra"><input type="search" id="l-busca" placeholder="Buscar nome, @ ou LV" autocomplete="off" aria-label="Buscar lead"><span class="l-dica" id="l-dica"></span></div>
     <div id="lista"><p class="aviso">Carregando…</p></div>
   </section>
 
@@ -481,6 +665,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   </section>
 
   <section id="busca" hidden>
+    <div class="p-cab" id="p-cab"></div>
     <button type="button" class="voltar" id="voltar" hidden>Voltar para os leads</button>
     <form id="f"><input id="c" placeholder="LV-XXXX" autocomplete="off" autocapitalize="characters"><button>Ver</button></form>
     <div id="gestao"></div>
@@ -586,6 +771,16 @@ function apagaFoto(l){
 const NOME_PI = 'Pele: idade e vitalidade';   // livowa.com/pele (funnelId pele-idade, 04/11)
 const NOME_FUNIL = p => p.etapa === 'pele-resultado' ? 'Pele' : p.funil === 'pele2' ? 'Pele 2' : p.funil === 'pele-idade' ? NOME_PI : p.funil === 'teste-pernas' ? 'Pernas' : p.funil === 'quiz-longevidade' ? 'Quiz' : p.funil === 'teste-braco' ? 'Idade muscular' : p.funil === 'teste-emagrecimento' ? 'Emagrecimento' : p.funil === 'teste-tipos' ? '4 tipos' : p.funil === 'teste-escada' ? 'Escada' : p.funil;
 let LEADS = [], filtro = 'fila', CARREGOU = false;
+// 14/12: o lead aberto no painel do Mac (SEL) e a busca da lista (BUSCA: nome, @ ou LV, sem acento)
+let SEL = null, BUSCA = '', ORD = null;   // ORD = { col, dir } (clique no cabeçalho da tabela); null = a ordem da vista
+const MAIN = document.querySelector('main');
+const LARGO = matchMedia('(min-width: 1000px)');
+const semAcento = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const casaBusca = l => !BUSCA || [nomeLead(l), l.instagram, l.codigo].some(x => semAcento(x).includes(BUSCA));
+// atrasado = na fila e com o tempo em vermelho (o mesmo vermelho da coluna Tempo)
+const atrasado = l => { const et = etapaDe(l); return tempoCartao(l, et, true)[1] === 'tarde'; };
+const ORDEM_DE = { nome:l => semAcento(nomeLead(l) || l.codigo), teste:l => [...new Set((l.partes || []).map(TESTE_1))].join('+'), res:l => semAcento(resCurto(l)),
+  inc:l => semAcento(incomodoCurto(l) || '~'), orig:l => semAcento(origem(l.origem)), et:l => ETAPAS.findIndex(([e]) => e === etapaDe(l)), t:l => -new Date(l.chegou).getTime() };
 // 13/11 (CRM v3): o banco devolve conversa_em, proximo_toque_em e primeira_resposta_em (sql-crm-v3.sql)? Sem isso, a
 // página esconde as datas e funciona como antes
 let DATAS_OK = false;
@@ -641,18 +836,30 @@ function desenhaCaixa(){
     + bt('todos', 'Todos', reais.length);
   // Treino: como a fila (mais antigo primeiro, próxima ação, passo a passo), mas com todas as etapas, para ele ir até o fim
   const ordemF = l => { const pd = pendencia(l, etapaDe(l)); return pd ? pd.ordem : 1; };   // 1 = a fila de antes (novo, áudio, respondeu)
-  const xs = filtro === 'fila' ? [...naFila].sort((a, b) => ordemF(a) - ordemF(b) || new Date(a.chegou) - new Date(b.chegou))
+  const xs = (filtro === 'fila' ? [...naFila].sort((a, b) => ordemF(a) - ordemF(b) || new Date(a.chegou) - new Date(b.chegou))
     : filtro === 'treino' ? [...treino].sort((a, b) => new Date(a.chegou) - new Date(b.chegou))
-    : filtro === 'testes' ? LEADS : filtro === 'todos' ? reais : reais.filter(l => etapaDe(l) === filtro);
-  let h = xs.length ? xs.map(l => cartaoLead(l, filtro === 'fila' || filtro === 'treino')).join('')
-    : `<p class="aviso">${filtro === 'fila' ? 'Ninguém esperando você.' : filtro === 'treino' ? 'Nenhum lead de treino.' : filtro === 'todos' || filtro === 'testes' ? 'Nenhum lead nos últimos 30 dias.' : 'Ninguém nesta etapa.'}</p>`;
+    : filtro === 'atrasados' ? naFila.filter(atrasado).sort((a, b) => new Date(a.chegou) - new Date(b.chegou))
+    : filtro === 'testes' ? LEADS : filtro === 'todos' ? reais : reais.filter(l => etapaDe(l) === filtro)).filter(casaBusca);
+  if (ORD){ const k = ORDEM_DE[ORD.col], d = ORD.dir; xs.sort((a, b) => { const x = k(a), y = k(b); return (x < y ? -1 : x > y ? 1 : 0) * d; }); }
+  // 14/12: no Mac, as vistas ficam numa coluna à esquerda, com a contagem de cada uma (no celular seguem os botões de cima)
+  const vb = (f, t, q, cls) => `<button type="button" data-f="${f}" aria-pressed="${filtro === f}"${cls ? ` class="${cls}"` : ''}><span>${esc(t)}</span>${q != null ? `<b>${q}</b>` : ''}</button>`;
+  const nAtr = naFila.filter(atrasado).length;
+  $('vistas').innerHTML = vb('fila', 'Responder agora', naFila.length, 'v-fila') + (nAtr || filtro === 'atrasados' ? vb('atrasados', 'Atrasados', nAtr, 'v-atr') : '') + '<h3>Etapas</h3>'
+    + ETAPAS.map(([e, t]) => vb(e, t, n(e), n(e) ? '' : 'zero')).join('') + '<hr>' + vb('todos', 'Todos', reais.length)
+    + (treino.length || filtro === 'treino' ? vb('treino', 'Treino', treino.length) : '') + vb('testes', 'Tudo, com os testes', LEADS.length, 'zero');
+  $('l-dica').textContent = BUSCA ? `${xs.length} com “${$('l-busca').value.trim()}”` : '';
+  const hc = (col, t, cls) => ORDEM_DE[col] ? `<button type="button" class="${cls} h-ord" data-ord="${col}" aria-sort="${ORD?.col === col ? (ORD.dir > 0 ? 'ascending' : 'descending') : 'none'}">${t}${ORD?.col === col ? (ORD.dir > 0 ? ' ↑' : ' ↓') : ''}</button>` : `<span class="${cls}">${t}</span>`;
+  const CAB = `<div class="l-cab">${hc('nome', 'Lead', 'h-quem')}${hc('teste', 'Teste', 'h-teste')}${hc('res', 'Resultado', 'h-res')}${hc('inc', 'Incômodo · desejo', 'h-inc')}${hc('orig', 'Origem', 'h-orig')}${hc('et', 'Etapa', 'h-et')}${hc('t', 'Tempo', 'h-t')}<span class="h-bt">Próxima ação</span></div>`;
+  let h = xs.length ? CAB + xs.map(l => cartaoLead(l, filtro === 'fila' || filtro === 'treino' || filtro === 'atrasados')).join('')
+    : `<p class="aviso">${BUSCA ? 'Ninguém com essa busca nesta vista.' : filtro === 'fila' ? 'Ninguém esperando você.' : filtro === 'treino' ? 'Nenhum lead de treino.' : filtro === 'todos' || filtro === 'testes' ? 'Nenhum lead nos últimos 30 dias.' : 'Ninguém nesta etapa.'}</p>`;
   // quem recebeu a análise e não respondeu: o toque do dia 1, 3 ou 7 (v3)
   if (filtro === 'fila'){
-    const esp = reais.filter(l => etapaDe(l) === 'analisei' && diasDesde(l.atualizado_em) >= cfgN('toque_dias', l)[0]).sort((a, b) => new Date(a.atualizado_em) - new Date(b.atualizado_em));
-    if (esp.length) h += `<h2 class="espera-h">Análise enviada, sem resposta (${esp.length})</h2>` + esp.map(cartaoToque).join('');
+    const esp = reais.filter(l => etapaDe(l) === 'analisei' && diasDesde(l.atualizado_em) >= cfgN('toque_dias', l)[0]).filter(casaBusca).sort((a, b) => new Date(a.atualizado_em) - new Date(b.atualizado_em));
+    if (esp.length) h += `<h2 class="espera-h">Análise enviada, sem resposta (${esp.length})</h2>` + (xs.length ? '' : CAB) + esp.map(cartaoToque).join('');
   }
   h += filtro === 'testes' ? '<button type="button" class="f-testes" data-f="fila">Voltar para Responder agora</button>' : '<button type="button" class="f-testes" data-f="testes">Mostrar testes</button>';
   $('lista').innerHTML = h;
+  if (SEL && MAIN.classList.contains('split')) pCab(SEL);
 }
 function quemHtml(l){
   const nm = nomeLead(l);
@@ -800,17 +1007,39 @@ function acaoDe(l, et){
   if (FILA.includes(et)) return ['Responder', 'abrir'];   // os outros testes: o kit do teste, dentro do lead
   return ['Abrir', 'abrir'];
 }
+// 14/12 (Lucca: "coluna enorme e cheia com cards enormes… mal aproveitamento da tela… pouca informação prévia"): o cartão
+// virou uma LINHA. No Mac (≥ 1000 px) cada pedaço é uma coluna da tabela (quem · teste · resultado · incômodo e desejo ·
+// origem · etapa · tempo · próxima ação); no celular segue cartão, com uma linha a mais de informação. Tocar na linha abre
+// o lead (no Mac, no painel à direita, sem sair da lista). As classes de antes (.l1, .l2, .l-t, .l-acao, .l-mais) ficam.
+function resPartes(l){   // o que o teste mostrou, curto: [principal, detalhe]; a parte mais nova de cada teste, sem o nome do teste
+  const por = new Map(); (l.partes || []).forEach(p => por.set(NOME_FUNIL(p), p));
+  const xs = [...por.values()].map(p => { const n = NOME_FUNIL(p), t = resumo({ partes:[p] }), pre = n + ': ';
+    let r = t.startsWith(pre) ? t.slice(pre.length) : t, sub = '';
+    if (n === NOME_PI){ r = r.split(' · ')[0].replace(/^rosto (\d+) a (\d+) anos/, 'rosto $1–$2'); const m = / \(tem (\d+)\)$/.exec(r); if (m){ r = r.slice(0, m.index); sub = 'tem ' + m[1]; } }
+    else { const m = / \(tem (\d+)\)/.exec(r); if (m){ r = r.replace(m[0], ''); sub = 'tem ' + m[1]; } const i = r.indexOf(' · '); if (i > 0){ sub = [r.slice(i + 3), sub].filter(Boolean).join(' · '); r = r.slice(0, i); } }
+    return [r.trim(), sub]; }).filter(x => x[0]);
+  return [xs.map(x => x[0]).join(' · '), xs.map(x => x[1]).filter(Boolean).join(' · ')];
+}
+const resCurto = l => resPartes(l).filter(Boolean).join(' · ');
+const querCurto = l => { try { return varsLead(l).desejo || ''; } catch { return ''; } };
+const canalCurto = l => { const cs = [...new Set((l.canais || []).map(x => x === 'whatsapp' ? 'WhatsApp' : 'Direct'))]; return cs.length ? 'tocou no ' + cs.join(' e ') : ''; };
+const quandoCurto = t => new Date(t).toLocaleString('pt-BR', { timeZone:TZ, day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }).replace(',', '');
 function cartaoLead(l, modo){
   const naFila = modo === true || modo === 'fila', toque = modo === 'toque', c = l.codigo, et = etapaDe(l), nm = nomeLead(l);
-  const quando = new Date(l.chegou).toLocaleString('pt-BR', { timeZone:TZ, day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+  const quando = quandoCurto(l.chegou);
   const [tTxt, tCls] = tempoCartao(l, et, naFila);
   const testes = [...new Set((l.partes || []).map(TESTE_1).filter(Boolean))], [rot, acao] = acaoDe(l, et), inc = incomodoCurto(l);
   const ap = temPele(l) ? apagaFoto(l) : '', apPerto = /apaga em [12] dias?$/.test(ap);
   const tag = ehTreino(l) ? '<span class="tag t">treino</span>' : antesDoCorte(l) ? '<span class="tag t">teste seu</span>' : ehTeste(l) ? '<span class="tag t">teste</span>' : '';
-  return `<article class="lead lc${toque ? ' l-toque' : ''}" data-c="${esc(c)}" data-et="${esc(et)}">
-      <div class="l1"><b class="l-nome">${esc(nm || c)}</b>${nm ? `<small class="l-cod">${esc(c)}</small>` : ''}${testes.length ? `<span class="l-teste">${esc(testes.join(' + '))}</span>` : ''}${tag}${apPerto ? `<i class="l-apaga" role="img" aria-label="${esc(ap)}" title="${esc(ap)}"></i>` : ''}
-        <span class="l-t${!toque && tCls ? ' ' + tCls : ''}" title="${esc(quando)}">${toque ? 'análise ' + esc(espera(l.atualizado_em)) : esc(tTxt)}</span></div>
-      ${inc ? `<div class="l2">${esc(inc)}</div>` : ''}
+  const [res, res2] = resPartes(l), quer = querCurto(l), orig = origem(l.origem), canal = canalCurto(l);
+  const sub = (nm ? `<small class="l-cod">${esc(c)}</small>` : '') + (l.instagram ? `<small class="l-ig">@${esc(l.instagram)}</small>` : '');
+  return `<article class="lead lc${toque ? ' l-toque' : ''}${SEL === c ? ' sel' : ''}" data-c="${esc(c)}" data-et="${esc(et)}">
+      <div class="l1"><span class="c-quem"><b class="l-nome">${esc(nm || c)}</b>${sub}${tag}${apPerto ? `<i class="l-apaga" role="img" aria-label="${esc(ap)}" title="${esc(ap)}"></i>` : ''}</span>${testes.length ? `<span class="l-teste">${esc(testes.join(' + '))}</span>` : ''}
+        <span class="c-t"><span class="l-t${!toque && tCls ? ' ' + tCls : ''}" title="${esc('chegou ' + quando)}">${toque ? 'análise ' + esc(espera(l.atualizado_em)) : esc(tTxt)}</span><small class="l-chegou">chegou ${esc(quando)}</small></span></div>
+      <div class="c-res"${res ? ` title="${esc([res, res2].filter(Boolean).join(' · '))}"` : ''}><span class="l-res">${esc(res || '—')}</span>${res2 ? `<small class="l-res2">${esc(res2)}</small>` : ''}</div>
+      <div class="c-inc"${inc || quer ? ` title="${esc([inc, quer && 'quer ' + quer].filter(Boolean).join(' · '))}"` : ''}>${inc ? `<span class="l2">${esc(inc)}</span>` : ''}${quer ? `<small class="l-quer">quer ${esc(quer)}</small>` : ''}${!inc && !quer ? '<span class="l-vazio">—</span>' : ''}</div>
+      <div class="c-orig"><span class="l-orig">${esc(orig)}</span>${canal ? `<small class="l-canal">${esc(canal)}</small>` : ''}</div>
+      <div class="c-et"><span class="l-et e-${esc(et)}">${esc(NOME_ET[et] || et)}</span>${l.nota ? `<small class="l-nota" title="${esc(l.nota)}">${esc(l.nota)}</small>` : ''}</div>
       <div class="l-bt"><button type="button" class="l-acao" data-acao="${acao}" data-c="${esc(c)}">${esc(rot)}</button><button type="button" class="l-mais" data-ver="${esc(c)}" aria-label="Abrir o lead inteiro">⋯</button></div>
       ${FAIXA && FAIXA.c === c ? `<div class="l-faixa" role="status"><span>Copiado ✓</span>${FAIXA.desfaz ? `<button type="button" class="l-desfazer" data-c="${esc(c)}">Desfazer</button>` : ''}</div>` : ''}
     </article>`;
@@ -918,7 +1147,7 @@ function copiaDaLista(btn, qual = btn.dataset.copia, extra = {}){
 // 13/11: o botão grande do cartão faz a próxima ação: copia (e marca a etapa) ou abre o lead no passo certo
 function trocaCartao(c){
   const a = [...document.querySelectorAll('#lista article.lead')].find(x => x.dataset.c === c), l = LEADS.find(x => x.codigo === c); if (!a || !l) return;
-  a.outerHTML = cartaoLead(l, a.classList.contains('l-toque') ? 'toque' : filtro === 'fila' || filtro === 'treino');
+  a.outerHTML = cartaoLead(l, a.classList.contains('l-toque') ? 'toque' : filtro === 'fila' || filtro === 'treino' || filtro === 'atrasados');
 }
 function mostraFaixa(c, desfaz){
   if (FAIXA){ clearTimeout(FAIXA.t); const velho = FAIXA.c; FAIXA = null; if (velho !== c) desenhaCaixa(); }
@@ -997,8 +1226,15 @@ document.addEventListener('click', ev => {
   const dz = ev.target.closest('.l-desfazer'); if (dz){ const f = FAIXA; if (f){ clearTimeout(f.t); FAIXA = null; f.desfaz?.(); desenhaCaixa(); } return; }
   const gm = ev.target.closest('.g-mudar'); if (gm){ marcarEtapa(gm.dataset.c, gm.dataset.et); return; }
   const v = ev.target.closest('[data-ver]'); if (v){ abrirCodigo(v.dataset.ver, true); return; }
-  const f = ev.target.closest('#filtro button, .f-testes');
-  if (f){ filtro = f.dataset.f; document.querySelectorAll('#filtro button').forEach(b => b.setAttribute('aria-pressed', b === f)); CARREGOU ? desenhaCaixa() : carregar(); }
+  const f = ev.target.closest('#filtro button, .f-testes, #vistas button');
+  if (f){ filtro = f.dataset.f; ORD = null; document.querySelectorAll('#filtro button').forEach(b => b.setAttribute('aria-pressed', b === f)); CARREGOU ? desenhaCaixa() : carregar(); return; }
+  // 14/12: tocar em qualquer lugar da linha abre o lead (no Mac, no painel ao lado da lista)
+  const row = ev.target.closest('#lista article.lead');
+  if (row && !ev.target.closest('button, a, input, select, textarea, label')){ abrirCodigo(row.dataset.c, true); return; }
+  const ho = ev.target.closest('.l-cab [data-ord]');
+  if (ho){ const col = ho.dataset.ord; ORD = ORD?.col === col ? (ORD.dir > 0 ? { col, dir:-1 } : null) : { col, dir:1 }; desenhaCaixa(); return; }
+  const pb = ev.target.closest('#p-cab [data-p]');
+  if (pb){ const a = pb.dataset.p; if (a === 'fechar') fecharPainel(); else if (a === 'largo'){ MAIN.classList.toggle('largo'); pb.setAttribute('aria-pressed', MAIN.classList.contains('largo')); } else moveSel(a === 'prox' ? 1 : -1, true); }
 });
 document.addEventListener('change', ev => { const s = ev.target.closest('.et-sel'); if (s) marcarEtapa(s.dataset.c, s.value);
   if (ev.target.id === 'f-etapa' && ev.target.value){ filtro = ev.target.value; CARREGOU ? desenhaCaixa() : carregar(); } });
@@ -1012,6 +1248,7 @@ document.addEventListener('input', ev => {
 // ---------- Abas ----------
 function aba(qual, quieto){
   if (!quieto) window.USO?.tela({ caixa:'leads', cod:'codigo', portas:'portas', funil:'funil', ajustes:'ajustes' }[qual]);   // 13/11: registro de uso (uso.js)
+  MAIN.classList.remove('split'); MAIN.classList.toggle('app', qual === 'caixa'); if (qual !== 'caixa') SEL = null;   // 14/12: painel do Mac fecha ao trocar de aba
   $('t-caixa').setAttribute('aria-selected', qual === 'caixa'); $('t-cod').setAttribute('aria-selected', qual === 'cod'); $('t-portas').setAttribute('aria-selected', qual === 'portas'); $('t-funil').setAttribute('aria-selected', qual === 'funil'); $('t-ajustes').setAttribute('aria-selected', qual === 'ajustes');
   $('caixa').hidden = qual !== 'caixa'; $('busca').hidden = qual !== 'cod'; $('portas').hidden = qual !== 'portas'; $('funil').hidden = qual !== 'funil'; $('ajustes').hidden = qual !== 'ajustes';
   $('tit').textContent = qual === 'caixa' ? 'CRM' : qual === 'portas' ? 'Portas' : qual === 'funil' ? 'Funil' : qual === 'ajustes' ? 'Ajustes' : 'Consulta por código';
@@ -1227,7 +1464,68 @@ $('fn-corpo').addEventListener('click', ev => {
 });
 
 $('voltar').onclick = () => aba('caixa');
-function abrirCodigo(c, daCaixa){ aba('cod', true); $('voltar').hidden = !daCaixa; $('c').value = c; return ver(c); }
+function abrirCodigo(c, daCaixa){
+  // 14/12: no Mac, o lead abre num painel à direita e a lista continua à vista (como o Pipedrive, o HubSpot e o Front)
+  if (daCaixa && LARGO.matches && !$('caixa').hidden){
+    const jaAberto = MAIN.classList.contains('split') && SEL === c && codigoAtual === c && !/Buscando/.test($('out').textContent);
+    MAIN.classList.add('split'); $('busca').hidden = false; $('voltar').hidden = true; $('c').value = c;
+    SEL = c; marcaSel(); pCab(c);
+    if (jaAberto) return Promise.resolve();
+    $('busca').scrollTop = 0;
+    return ver(c);
+  }
+  aba('cod', true); $('voltar').hidden = !daCaixa; $('c').value = c; return ver(c);
+}
+function marcaSel(){
+  let alvo = null;
+  document.querySelectorAll('#lista article.lead').forEach(a => { const s = a.dataset.c === SEL; a.classList.toggle('sel', s); if (s && !alvo) alvo = a; });
+  alvo?.scrollIntoView({ block:'nearest' });
+}
+function fecharPainel(){
+  if (!MAIN.classList.contains('split')) return;
+  MAIN.classList.remove('split'); $('busca').hidden = true; SEL = null; marcaSel(); $('p-cab').innerHTML = ''; window.USO?.tela('leads');
+}
+function moveSel(d, abrir){
+  const rows = [...document.querySelectorAll('#lista article.lead')]; if (!rows.length) return;
+  const i = rows.findIndex(a => a.dataset.c === SEL), j = i < 0 ? (d > 0 ? 0 : rows.length - 1) : Math.min(rows.length - 1, Math.max(0, i + d));
+  SEL = rows[j].dataset.c;
+  if (abrir || MAIN.classList.contains('split')) abrirCodigo(SEL, true); else marcaSel();
+}
+// o topo do painel: quem é, o essencial e a próxima ação (o mesmo botão da linha)
+function pCab(c){
+  const l = LEADS.find(x => x.codigo === c), nm = l ? nomeLead(l) : '';
+  if (!l){ $('p-cab').innerHTML = `<div class="p-top"><div class="p-quem"><b>${esc(c)}</b></div><div class="p-nav"><button type="button" data-p="fechar" title="Fechar (Esc)" aria-label="Fechar o lead">✕</button></div></div>`; return; }
+  const et = etapaDe(l), [tTxt, tCls] = tempoCartao(l, et, FILA.includes(et)), [rot, acao] = acaoDe(l, et), testes = [...new Set((l.partes || []).map(TESTE_1).filter(Boolean))];
+  const rows = [...document.querySelectorAll('#lista article.lead')], i = rows.findIndex(a => a.dataset.c === c);
+  $('p-cab').innerHTML = `<div class="p-top"><div class="p-quem"><b>${esc(nm || c)}</b><small>${nm ? esc(c) : ''}${l.instagram ? ' · @' + esc(l.instagram) : ''}</small></div>
+    <div class="p-nav"><button type="button" data-p="ant" title="Anterior (↑ ou k)" aria-label="Lead anterior"${i <= 0 ? ' disabled' : ''}>↑</button><button type="button" data-p="prox" title="Próximo (↓ ou j)" aria-label="Próximo lead"${i < 0 || i >= rows.length - 1 ? ' disabled' : ''}>↓</button><button type="button" data-p="largo" title="Alargar o painel" aria-label="Alargar o painel" aria-pressed="${MAIN.classList.contains('largo')}">⇔</button><button type="button" data-p="fechar" title="Fechar (Esc)" aria-label="Fechar o lead">✕</button></div></div>
+    <div class="p-info">${testes.map(t => `<span class="l-teste">${esc(t)}</span>`).join('')}<span class="l-et e-${esc(et)}">${esc(NOME_ET[et] || et)}</span><span class="l-t${tCls ? ' ' + tCls : ''}">${esc(tTxt)}</span><span class="p-orig">${esc(origem(l.origem))}${canalCurto(l) ? ' · ' + esc(canalCurto(l)) : ''}</span></div>
+    ${acao !== 'abrir' ? `<button type="button" class="l-acao p-acao" data-acao="${acao}" data-c="${esc(c)}">${esc(rot)}</button>` : ''}`;
+}
+// no Mac: ↑/↓ (ou k/j) anda na lista; Enter abre; Esc fecha o painel; / vai para a busca
+document.addEventListener('keydown', ev => {
+  if (!LARGO.matches || $('caixa').hidden || !$('react').hidden || !$('folha').hidden || !$('conv').hidden || window.GRAVADOR?._estado?.()) return;
+  const t = ev.target;
+  if (t.closest?.('input, textarea, select, [contenteditable="true"]')){
+    if (t.id === 'l-busca' && ev.key === 'Escape'){ ev.preventDefault(); t.value = ''; BUSCA = ''; desenhaCaixa(); t.blur(); }
+    else if (t.id === 'l-busca' && (ev.key === 'ArrowDown' || ev.key === 'Enter')){
+      const rows = [...document.querySelectorAll('#lista article.lead')], cod = t.value.trim().toUpperCase().replace(/^LV-?/, 'LV-');
+      ev.preventDefault();
+      if (ev.key === 'Enter' && !rows.length && /^LV-[A-Z0-9]{4}$/.test(cod)) abrirCodigo(cod, true);
+      else if (rows.length){ t.blur(); SEL = null; moveSel(1, ev.key === 'Enter'); }
+    }
+    return;
+  }
+  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  if (ev.key === '/'){ ev.preventDefault(); $('l-busca').focus(); }
+  else if (ev.key === 'Escape' && MAIN.classList.contains('split')){ ev.preventDefault(); fecharPainel(); }
+  else if (ev.key === 'ArrowDown' || ev.key === 'j'){ ev.preventDefault(); moveSel(1); }
+  else if (ev.key === 'ArrowUp' || ev.key === 'k'){ ev.preventDefault(); moveSel(-1); }
+  else if (ev.key === 'Enter' && SEL && !MAIN.classList.contains('split') && !t.closest?.('button')){ ev.preventDefault(); abrirCodigo(SEL, true); }
+});
+// a janela ficou estreita com o painel aberto: vira a tela do lead de sempre (com "Voltar para os leads")
+LARGO.addEventListener?.('change', () => { if (!LARGO.matches && MAIN.classList.contains('split')){ aba('cod', true); $('t-caixa').setAttribute('aria-selected', 'false'); $('voltar').hidden = false; } });
+$('l-busca').addEventListener('input', ev => { BUSCA = semAcento(ev.target.value.trim()); desenhaCaixa(); });
 // 13/11: o lead aberto mostra tudo, em seções recolhidas (só o passo atual do passo a passo vem aberto)
 const secao = (titulo, sub, corpo, cls = '') => `<details class="sec${cls ? ' ' + cls : ''}"><summary><b>${esc(titulo)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</summary><div class="sec-c">${corpo}</div></details>`;
 function desenhaGestao(c){
