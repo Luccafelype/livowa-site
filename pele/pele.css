@@ -237,6 +237,12 @@ b,strong{font-weight:700}
 .idades figcaption,.fora-par figcaption{font-size:var(--t3);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .idades .voce canvas{outline:3px solid var(--accent);outline-offset:-3px}
 .idades .voce figcaption{color:var(--accent);font-weight:700}
+/* 19/12 (Lucca: "o tom de pele tem que acompanhar"): três bolinhas de tom ao lado de "Em outras idades" (lupa.js) */
+.lupa-tit-linha{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tons{display:flex;gap:4px}
+.tom{width:36px;height:36px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tom::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--tom);box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.tom[aria-pressed="true"]::before{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
 .fora{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--bg)}
 .fora-par{display:flex;gap:10px}
 .fora-par img,.fora-par canvas{width:100%;aspect-ratio:1;height:auto;border-radius:12px;background:var(--line);object-fit:cover;display:block}

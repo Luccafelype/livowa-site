@@ -13,14 +13,51 @@
 // =====================================================================
 import { contorno, caixa, REGIOES, recorteRegiao } from './rosto.js?v=2';
 
-const IMG = n => `/pele/img/exemplo/${n}.webp?v=20261219b`;
+const IMG = n => `/pele/img/exemplo/${n}.webp?v=20261219c`;
 // rostos de exemplo por sexo, com a idade (a mesma do assets/rosto-idade/rosto-idade.js)
 // 19/12 (Lucca): a nina (25) com pele de 25, sem vinco (nunca mais marcada que a foto de quem tem mais idade); vera e antonio (60
 // bem cuidados, com cara de 60) no lugar de rosa e jose, que pareciam 65-70. Recortes: livowa-empresa/tarefas/pele-cartao-zoom/montar-recortes-1912.py
 // 19/12 19h30 (Lucca: "muito diferente a luminosidade, ficou confuso"): a faixa "Em outras idades" é UMA pessoa, a mesma foto
 // envelhecida (mesma luz, mesmo fundo): vera (mulher) e antonio (homem). O exemplo de fora vem de FORA.
-const EX = { f:[['vera25', 25], ['vera33', 33], ['vera40', 40], ['vera48', 48], ['vera', 60]], m:[['antonio30', 30], ['antonio49', 49], ['antonio', 60]] };
-const FORA = { f:[['carla', 48], ['vera', 60]], m:[['antonio', 60]] };
+// 19/12 20h (Lucca: "o tom de pele tem que acompanhar… um portfólio com outros tons de cor"): uma série por tom de pele e por
+// sexo (clara, morena/parda, negra). Medir o tom numa selfie não é confiável (a luz manda mais que a pele: nos testes, homem
+// claro no pôr do sol e mulher negra em luz clara deram o mesmo número; o branco do olho, pequeno e na sombra, também não
+// serviu). Então: um palpite pelo ITA das bochechas e da testa (só clara ou negra quando o número é bem claro; na dúvida, a do
+// meio) e três bolinhas de tom ao lado de "Em outras idades" para ela trocar com um toque.
+// Recorte: <id><idade>-base-<área> (o de 60 é <id>-base-<área>) e o par <id>-par-pior|melhor-<área> (montar-recortes-1912.py).
+const SERIES = {
+  f:[{ id:'lucia', tom:'clara', cor:'#efc8ae' }, { id:'vera', tom:'morena', cor:'#c98d68' }, { id:'dora', tom:'negra', cor:'#6f4532' }],
+  m:[{ id:'roberto', tom:'clara', cor:'#efc8ae' }, { id:'paulo', tom:'parda', cor:'#c98d68' }, { id:'antonio', tom:'negra', cor:'#6f4532' }],
+};
+const IDADES = { f:[25, 33, 40, 48, 60], m:[30, 49, 60] };
+const ITA_CLARA = 41, ITA_NEGRA = 12;   // ITA acima de 41 = clara; abaixo de 12 = negra; entre (ou sem medida) = a do meio
+function srgbParaIta(R, G, B){
+  const lin = v => { v /= 255; return v <= .04045 ? v/12.92 : ((v + .055)/1.055) ** 2.4; };
+  const r = lin(R), g = lin(G), b = lin(B);
+  const Y = r*.2126 + g*.7152 + b*.0722, Z = (r*.0193 + g*.1192 + b*.9505)/1.08883;
+  const f = t => t > 216/24389 ? Math.cbrt(t) : (24389/27*t + 16)/116;
+  return Math.atan2(116*f(Y) - 16 - 50, 200*(f(Y) - f(Z))) * 180/Math.PI;
+}
+function itaDela(al, g){
+  // as duas bochechas e a testa (50% do meio de cada área), só os pixels entre 30% e 70% de luminância (tira reflexo, sombra
+  // e a tarja dos olhos), média → ITA. A mesma conta do montar-recortes-1912.py.
+  try {
+    const ctx = al.getContext('2d', { willReadFrequently:true }), px = [];
+    const bo = REGIOES.bochecha(g), te = REGIOES.testa(g);
+    for (const [x, y, s] of [[bo.c.x, bo.c.y, bo.s], [2*g.C.x - bo.c.x, bo.c.y, bo.s], [te.c.x, te.c.y, te.s]]){
+      const t = Math.max(8, Math.round(s*.5)), d = ctx.getImageData(Math.round(x - t/2), Math.round(y - t/2), t, t).data;
+      for (let i = 0; i < d.length; i += 4) px.push([d[i], d[i+1], d[i+2], .3*d[i] + .59*d[i+1] + .11*d[i+2]]);
+    }
+    px.sort((a, b) => a[3] - b[3]);
+    const m = px.slice(Math.floor(px.length*.3), Math.floor(px.length*.7)); if (m.length < 50) return null;
+    const med = k => m.reduce((s, p) => s + p[k], 0)/m.length;
+    return srgbParaIta(med(0), med(1), med(2));
+  } catch { return null; }
+}
+function serieDoTom(sexo, ita){
+  const l = SERIES[sexo]; if (ita == null || !isFinite(ita)) return l[1];
+  return ita > ITA_CLARA ? l[0] : ita < ITA_NEGRA ? l[2] : l[1];
+}
 // quem tem a ponta "Menos" de cada área (contorno = firmeza: só a Carla)
 const TEM_MELHOR = { testa:() => true, olhos:() => true, sulco:() => true, bochecha:() => true, contorno:id => id === 'carla' };
 const OUT = 900;   // largura da foto da câmera, em px
@@ -57,6 +94,11 @@ export function montarLupa(o){
   const pos = Object.fromEntries(sel.map(id => { const { c, s } = REGIOES[area(id)](g); return [id, { x:OUT - q.k*(c.x - q.x0), y:q.k*(c.y - q.y0), s:s*q.k }]; }));
   // os recortes dela em tamanho maior (para as idades e o exemplo de fora)
   const dela = Object.fromEntries(sel.map(id => [id, recorteRegiao(al, g, area(id), 240)]));
+  // a série de exemplos do tom dela (faixa de idades e par de 60)
+  const itaV = itaDela(al, g); let serie = serieDoTom(sexo, itaV), trocou = false;
+  const EX = () => IDADES[sexo].map(i => [i === 60 ? serie.id : serie.id + i, i]);
+  // a Carla (48) é a única com a ponta "Menos" do contorno; o tom dela fica entre a lucia e a vera: fora da série dora
+  const FORA = () => sexo === 'f' ? [...(serie.id === 'dora' ? [] : [['carla', 48]]), [serie.id, 60]] : [[serie.id, 60]];
 
   bloco.innerHTML = `<h3>O que a sua foto mostra</h3>
     <div class="lupa" role="img" aria-label="A sua foto, com zoom em cada ponto destacado">
@@ -102,12 +144,13 @@ export function montarLupa(o){
   // prévia: a imagem de IA é mais nítida que a selfie e a textura dela pesa mais de perto. Rosto: o mais velho que ela (5 anos ou
   // mais) que tem as duas pontas daquela área. Textos curtos: o resultado tem até 200 palavras antes do botão.
   function pintarMais(id){
-    const a = area(id), n = nivel(id), lista = EX[sexo];
+    const a = area(id), n = nivel(id), lista = EX();
     const itens = lista.map(([r, i]) => ({ r, i })); let k = itens.findIndex(x => x.i > idade); if (k < 0) k = itens.length;
     itens.splice(k, 0, { voce:true, i:idade });
-    const fora = n >= 1 ? FORA[sexo].filter(([r, i]) => i >= idade + 5 && TEM_MELHOR[a](r)).pop() || null : null;
+    const fora = n >= 1 ? FORA().filter(([r, i]) => i >= idade + 5 && TEM_MELHOR[a](r)).pop() || null : null;
     const quem = sexo === 'm' ? 'Homem' : 'Mulher';
-    mais.innerHTML = `<p class="nota lupa-tit">Em outras idades</p>
+    mais.innerHTML = `<div class="lupa-tit-linha"><p class="nota lupa-tit">Em outras idades</p>
+      <div class="tons" role="group" aria-label="Tom de pele dos exemplos">${SERIES[sexo].map(x => `<button type="button" class="tom" data-serie="${x.id}" style="--tom:${x.cor}" aria-pressed="${x.id === serie.id}" aria-label="Exemplos com pele ${x.tom}"></button>`).join('')}</div></div>
       <div class="idades">${itens.map(x => x.voce
         ? `<figure class="voce"><canvas width="96" height="96" aria-label="A sua foto"></canvas><figcaption>Você</figcaption></figure>`
         : `<figure><img src="${IMG(`${x.r}-base-${a}`)}" alt="${quem} de ${x.i} anos (exemplo)" width="160" height="160" decoding="async"><figcaption>${x.i}</figcaption></figure>`).join('')}</div>
@@ -118,8 +161,15 @@ export function montarLupa(o){
       </div>` : ''}`;   // 19/12 (Lucca): sem o rodapé "Rostos de IA, sem promessa de resultado"
     mais.querySelectorAll('canvas').forEach(c => c.getContext('2d').drawImage(dela[id], 0, 0, c.width, c.height));
     mais.querySelectorAll('img').forEach(im => im.addEventListener('error', () => { im.closest('figure').hidden = true; }, { once:true }));
-    mais.dataset.id = id; mais.dataset.fora = fora ? fora[0] : '';
+    mais.dataset.id = id; mais.dataset.fora = fora ? fora[0] : ''; mais.dataset.serie = serie.id; mais.dataset.ita = itaV == null ? '' : itaV.toFixed(1);
   }
+  // as bolinhas de tom: troca a série e repinta a área que está aberta
+  mais.addEventListener('click', e => {
+    const bt = e.target.closest('.tom'); if (!bt || bt.dataset.serie === serie.id) return;
+    serie = SERIES[sexo].find(x => x.id === bt.dataset.serie) || serie;
+    track('answer', { stepId:'resultado-tom', valueText:serie.id, props:{ ita:itaV == null ? null : +itaV.toFixed(1), palpite:serieDoTom(sexo, itaV).id, primeira:!trocou } });
+    trocou = true; pintarMais(mais.dataset.id);
+  });
 
   // ---------- o passeio: sozinho, uma vez, quando o cartão aparece ----------
   const timers = []; let passeando = false;
