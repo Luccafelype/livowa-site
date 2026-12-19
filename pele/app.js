@@ -32,7 +32,7 @@ import { montarEnvio, alinhar, fotoTopo, recorteRegiao, criarFace, geometria, me
 const RostoToy = import('./rosto-toy.js?v=20261122b').catch(() => null);
 // 23/11 (ponto 7 da tela 16, lote de 15/11): o cartão "O que a sua foto mostra" com a câmera que anda pelos pontos, a mesma região
 // em outras idades e o exemplo de fora (lupa.js). Sem número (foto ruim), fica a lista de recortes de antes.
-import { montarLupa } from './lupa.js?v=20261219';
+import { montarLupa } from './lupa.js?v=20261219b';
 
 const $ = id => document.getElementById(id);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);

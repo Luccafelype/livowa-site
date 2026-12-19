@@ -13,11 +13,14 @@
 // =====================================================================
 import { contorno, caixa, REGIOES, recorteRegiao } from './rosto.js?v=2';
 
-const IMG = n => `/pele/img/exemplo/${n}.webp?v=20261219`;
+const IMG = n => `/pele/img/exemplo/${n}.webp?v=20261219b`;
 // rostos de exemplo por sexo, com a idade (a mesma do assets/rosto-idade/rosto-idade.js)
 // 19/12 (Lucca): a nina (25) com pele de 25, sem vinco (nunca mais marcada que a foto de quem tem mais idade); vera e antonio (60
 // bem cuidados, com cara de 60) no lugar de rosa e jose, que pareciam 65-70. Recortes: livowa-empresa/tarefas/pele-cartao-zoom/montar-recortes-1912.py
-const EX = { f:[['nina', 25], ['julia', 33], ['helena', 40], ['carla', 48], ['vera', 60]], m:[['rafael', 30], ['marcos', 49], ['antonio', 60]] };
+// 19/12 19h30 (Lucca: "muito diferente a luminosidade, ficou confuso"): a faixa "Em outras idades" é UMA pessoa, a mesma foto
+// envelhecida (mesma luz, mesmo fundo): vera (mulher) e antonio (homem). O exemplo de fora vem de FORA.
+const EX = { f:[['vera25', 25], ['vera33', 33], ['vera40', 40], ['vera48', 48], ['vera', 60]], m:[['antonio30', 30], ['antonio49', 49], ['antonio', 60]] };
+const FORA = { f:[['carla', 48], ['vera', 60]], m:[['antonio', 60]] };
 // quem tem a ponta "Menos" de cada área (contorno = firmeza: só a Carla)
 const TEM_MELHOR = { testa:() => true, olhos:() => true, sulco:() => true, bochecha:() => true, contorno:id => id === 'carla' };
 const OUT = 900;   // largura da foto da câmera, em px
@@ -102,7 +105,7 @@ export function montarLupa(o){
     const a = area(id), n = nivel(id), lista = EX[sexo];
     const itens = lista.map(([r, i]) => ({ r, i })); let k = itens.findIndex(x => x.i > idade); if (k < 0) k = itens.length;
     itens.splice(k, 0, { voce:true, i:idade });
-    const fora = n >= 1 ? lista.filter(([r, i]) => i >= idade + 5 && TEM_MELHOR[a](r)).pop() || null : null;
+    const fora = n >= 1 ? FORA[sexo].filter(([r, i]) => i >= idade + 5 && TEM_MELHOR[a](r)).pop() || null : null;
     const quem = sexo === 'm' ? 'Homem' : 'Mulher';
     mais.innerHTML = `<p class="nota lupa-tit">Em outras idades</p>
       <div class="idades">${itens.map(x => x.voce
