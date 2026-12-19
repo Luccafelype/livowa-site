@@ -13,9 +13,11 @@
 // =====================================================================
 import { contorno, caixa, REGIOES, recorteRegiao } from './rosto.js?v=2';
 
-const IMG = n => `/pele/img/exemplo/${n}.webp?v=20261123b`;
+const IMG = n => `/pele/img/exemplo/${n}.webp?v=20261219`;
 // rostos de exemplo por sexo, com a idade (a mesma do assets/rosto-idade/rosto-idade.js)
-const EX = { f:[['nina', 25], ['julia', 33], ['helena', 40], ['carla', 48], ['rosa', 60]], m:[['rafael', 30], ['marcos', 49], ['jose', 60]] };
+// 19/12 (Lucca): a nina (25) com pele de 25, sem vinco (nunca mais marcada que a foto de quem tem mais idade); vera e antonio (60
+// bem cuidados, com cara de 60) no lugar de rosa e jose, que pareciam 65-70. Recortes: livowa-empresa/tarefas/pele-cartao-zoom/montar-recortes-1912.py
+const EX = { f:[['nina', 25], ['julia', 33], ['helena', 40], ['carla', 48], ['vera', 60]], m:[['rafael', 30], ['marcos', 49], ['antonio', 60]] };
 // quem tem a ponta "Menos" de cada área (contorno = firmeza: só a Carla)
 const TEM_MELHOR = { testa:() => true, olhos:() => true, sulco:() => true, bochecha:() => true, contorno:id => id === 'carla' };
 const OUT = 900;   // largura da foto da câmera, em px
@@ -108,10 +110,9 @@ export function montarLupa(o){
         : `<figure><img src="${IMG(`${x.r}-base-${a}`)}" alt="${quem} de ${x.i} anos (exemplo)" width="160" height="160" decoding="async"><figcaption>${x.i}</figcaption></figure>`).join('')}</div>
       ${fora ? `<div class="fora">
         <p><b>${quem} de ${fora[1]} anos</b></p>
-        <div class="fora-par"><figure><img src="${IMG(`${fora[0]}-pior-${a}`)}" alt="${quem} de ${fora[1]} anos (exemplo), mais marcada" width="160" height="160" decoding="async"><figcaption>quando a causa de dentro pesa</figcaption></figure>
-          <figure><img src="${IMG(`${fora[0]}-melhor-${a}`)}" alt="${quem} de ${fora[1]} anos (exemplo), mais lisa" width="160" height="160" decoding="async"><figcaption>quando é cuidada</figcaption></figure></div>
-      </div>` : ''}
-      <p class="nota">Rostos de IA${fora ? ', sem promessa de resultado' : ''}.</p>`;
+        <div class="fora-par"><figure><img src="${IMG(`${fora[0]}-par-pior-${a}`)}" alt="${quem} de ${fora[1]} anos (exemplo), mais marcada" width="160" height="160" decoding="async"><figcaption>quando a causa de dentro pesa</figcaption></figure>
+          <figure><img src="${IMG(`${fora[0]}-par-melhor-${a}`)}" alt="${quem} de ${fora[1]} anos (exemplo), mais lisa" width="160" height="160" decoding="async"><figcaption>quando é cuidada</figcaption></figure></div>
+      </div>` : ''}`;   // 19/12 (Lucca): sem o rodapé "Rostos de IA, sem promessa de resultado"
     mais.querySelectorAll('canvas').forEach(c => c.getContext('2d').drawImage(dela[id], 0, 0, c.width, c.height));
     mais.querySelectorAll('img').forEach(im => im.addEventListener('error', () => { im.closest('figure').hidden = true; }, { once:true }));
     mais.dataset.id = id; mais.dataset.fora = fora ? fora[0] : '';
