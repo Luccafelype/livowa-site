@@ -30,7 +30,7 @@ const VAR = variante();
 
 const SUPA_URL = 'https://vfzbtnrqbdkfjzhqkiiu.supabase.co', SUPA_KEY = 'sb_publishable_YD3iJdsZlE3gjXM1DdmszA_G9mDNf-K';   // chave pública
 const PONTE = window.lvPonte?.props?.() || {};
-const track = (tipo, o = {}) => Analytics.track(tipo, { ...o, props:{ ...(o.props || {}), versao:'v1', fim:VAR, ...PONTE } });
+const track = (tipo, o = {}) => Analytics.track(tipo, { ...o, props:{ ...(o.props || {}), versao:'v2', fim:VAR, ...PONTE } });
 Analytics.init({ enabled:true, funnelId:'teste-escada', variant:Q.get('v') || 'direto', supabaseUrl:SUPA_URL, supabaseKey:SUPA_KEY });
 track('view');
 const WHATSAPP = '5562991774809';
@@ -79,7 +79,7 @@ const ROT = {
 const ORDEM = ['capa', 'idade', 'nome', 'estudo', 'cintura', 'fc', 'freq', 'dur', 'int', 'incomodo', 'carregando', 'resultado'];
 const UM = ['freq', 'dur', 'int', 'incomodo'];   // uma escolha (avança sozinho)
 const BARRA = ORDEM;
-const pBarra = s => { const i = BARRA.indexOf(s === 'pulso' ? 'fc' : s === 'trava' ? 'resultado' : s); return i < 0 ? null : Math.log(i + 2) / Math.log(BARRA.length + 1); };
+const pBarra = s => { const i = BARRA.indexOf(s === 'trava' ? 'resultado' : s); return i < 0 ? null : Math.log(i + 2) / Math.log(BARRA.length + 1); };
 const LIMITE = [0, (pBarra('estudo') + pBarra('cintura')) / 2, (pBarra('int') + pBarra('incomodo')) / 2, 1];
 (function montarBarra(){ [...$('barra').querySelectorAll('.b-trilho i')].forEach((el, k) => { el.style.flex = `${LIMITE[k + 1] - LIMITE[k]} 1 0`; }); })();
 function pintarBarra(s){
@@ -95,6 +95,7 @@ const pula = s => (s === 'dur' || s === 'int') && +R.freq === 0;
 let cur = 'capa';
 const FIM = ['capa', 'carregando', 'resultado', 'trava'];
 function show(s){
+  if (cur === 'fc' && s !== 'fc') pararPulso();
   document.querySelectorAll('.screen').forEach(el => el.hidden = el.dataset.s !== s);
   cur = s;
   track('step_view', { stepId:s, stepIndex:ORDEM.indexOf(s) });
@@ -108,8 +109,7 @@ function show(s){
   document.querySelectorAll('.ao').forEach(el => { el.textContent = g('a', 'o'); });
   if (s === 'idade') posicionar('idade');
   if (s === 'cintura') posicionar('cintura');
-  if (s === 'fc'){ posicionar('fc'); c2.hidden = false; c2.textContent = 'Não sei: medir agora (30 s)'; }
-  if (s === 'pulso'){ prepararPulso(); }
+  if (s === 'fc') prepararFc();
   if (s === 'nome'){ cta.classList.toggle('off', nome1().length < 2); c2.hidden = false; c2.textContent = 'Pular'; }
   if (UM.includes(s)) cta.classList.toggle('off', R[s] == null);
   if (s === 'resultado') prepararFechamento();
@@ -137,14 +137,13 @@ addEventListener('focusin', () => setTimeout(acimaDoTeclado, 60));
 addEventListener('focusout', () => setTimeout(acimaDoTeclado, 60));
 if ('ResizeObserver' in window) new ResizeObserver(medirBarra).observe($('cta-bar'));
 function proxima(){
-  const base = cur === 'pulso' ? 'fc' : cur;
-  let i = ORDEM.indexOf(base) + 1;
+  let i = ORDEM.indexOf(cur) + 1;
   while (pula(ORDEM[i])) i++;
   if (ORDEM[i] === 'carregando') return calcular();
   show(ORDEM[i]);
 }
 $('back').addEventListener('click', () => {
-  if (cur === 'pulso'){ pararPulso(); return show('fc'); }
+  if (cur === 'fc' && fcModo === 'contando'){ pararPulso(); return modoFc('medir'); }
   let i = ORDEM.indexOf(cur) - 1;
   while (i > 0 && pula(ORDEM[i])) i--;
   if (i >= 0) show(ORDEM[i]);
@@ -188,36 +187,66 @@ function roda(id, de, ate){
   };
 }
 // 18 a 90: o modelo foi feito em adultos de 19 a 90 anos (Nes 2011)
-const RODA = { idade:roda('w-idade', 18, 90), cintura:roda('w-cintura', 50, 170), fc:roda('w-fc', 35, 130), conta:roda('w-conta', 15, 70) };
+const RODA = { idade:roda('w-idade', 18, 90), cintura:roda('w-cintura', 50, 170), fc:roda('w-fc', 35, 130) };
 // ponto de partida da roda (não é dado da pessoa)
-const PADRAO = { f:{ idade:40, cintura:85, fc:72, conta:36 }, m:{ idade:40, cintura:95, fc:70, conta:35 } };
+const PADRAO = { f:{ idade:40, cintura:85, fc:72 }, m:{ idade:40, cintura:95, fc:70 } };
 function posicionar(...ks){
   const p = PADRAO[R.sexo] || PADRAO.f;
   requestAnimationFrame(() => ks.forEach(k => { if (RODA[k].pronta()) RODA[k].set(como[k] && R[k] != null ? R[k] : p[k]); }));
 }
 
-// ---------- medir o pulso (30 s × 2) ----------
-let pulsoIv = null;
-function prepararPulso(){
+// ---------- o batimento: cronômetro de 30 s (caminho principal, 19/12) ou a roda ("Já sei o meu") ----------
+// Modos da tela fc: medir (o relógio parado em 30) → contando (3-2-1 e 30 s) → contou (ela digita as batidas; × 2) · sei (roda).
+const SEG = 30, CONTA_MIN = 18, CONTA_MAX = 65;   // 18-65 batidas em 30 s = 36-130 por minuto (a faixa da roda)
+let pulsoIv = null, fcModo = 'medir';
+function anelPulso(frac){ $('pulso-c').style.strokeDashoffset = (PERIM * (1 - frac)).toFixed(1); }
+function modoFc(m){
+  fcModo = m;
+  const cta = $('cta'), c2 = $('cta-2');
+  $('fc-medir').hidden = m === 'sei'; $('fc-sei').hidden = m !== 'sei';
+  $('pulso-rel').hidden = m === 'contou'; $('pulso-conta').hidden = m !== 'contou'; $('fc-dica').hidden = m === 'contou'; $('fc-tit').hidden = m === 'contou';
+  $('cta-bar').hidden = m === 'contando';
+  cta.classList.remove('off'); c2.hidden = false;
+  if (m === 'medir'){
+    $('relogio').textContent = SEG; $('pulso-txt').textContent = `${SEG} segundos`; anelPulso(1);
+    cta.textContent = 'Começar o cronômetro'; c2.textContent = 'Já sei o meu batimento';
+  }
+  if (m === 'contou'){ cta.textContent = 'Continuar'; c2.textContent = 'Medir de novo'; validarConta(); }
+  if (m === 'sei'){ cta.textContent = 'Continuar'; c2.textContent = 'Medir com o cronômetro'; posicionar('fc'); }
+  requestAnimationFrame(medirBarra);
+}
+function prepararFc(){
   pararPulso();
-  $('relogio').textContent = '30'; $('pulso-rel').hidden = false; $('pulso-conta').hidden = true;
-  $('pulso-ir').hidden = false; $('pulso-ir').textContent = 'Começar';
-  $('cta-bar').hidden = true;
+  modoFc(R.fcComo === 'mediu' && R.conta ? 'contou' : R.fcComo && R.fcComo !== 'mediu' ? 'sei' : 'medir');
 }
 function pararPulso(){ clearInterval(pulsoIv); pulsoIv = null; }
-$('pulso-ir').addEventListener('click', () => {
-  const RAPIDO = Q.has('rapido') && LOCAL;
-  let s = 30; $('pulso-ir').hidden = true; $('relogio').textContent = s;
+function iniciarPulso(){
+  const RAPIDO = Q.has('rapido') && LOCAL, PASSO = RAPIDO ? 40 : 1000;
   track('answer', { stepId:'pulso', valueText:'comecou' });
+  modoFc('contando');
+  let prep = 3, s = SEG;
+  $('relogio').textContent = prep; $('pulso-txt').textContent = 'Prepare-se para contar'; anelPulso(1);
   pulsoIv = setInterval(() => {
-    s -= RAPIDO ? 10 : 1; $('relogio').textContent = Math.max(0, s);
-    if (s <= 0){
-      pararPulso(); try { navigator.vibrate?.(200); } catch {}
-      $('pulso-rel').hidden = true; $('pulso-conta').hidden = false;
-      $('cta-bar').hidden = false; requestAnimationFrame(medirBarra); posicionar('conta');
-    }
-  }, RAPIDO ? 30 : 1000);
-});
+    if (prep > 1){ prep--; $('relogio').textContent = prep; return; }
+    if (prep === 1){ prep = 0; $('relogio').textContent = s; $('pulso-txt').textContent = 'Conte as batidas'; try { navigator.vibrate?.(80); } catch {} return; }
+    s--; $('relogio').textContent = Math.max(0, s); anelPulso(Math.max(0, s) / SEG);
+    if (s <= 0) fimPulso();
+  }, PASSO);
+}
+function fimPulso(){
+  pararPulso(); try { navigator.vibrate?.(300); } catch {}
+  $('relogio').textContent = '0'; anelPulso(0); $('pulso-txt').textContent = 'Pare de contar';
+  setTimeout(() => { if (cur !== 'fc' || fcModo !== 'contando') return; R.conta = null; $('conta').value = ''; modoFc('contou'); $('conta').focus({ preventScroll:true }); }, 900);
+}
+function validarConta(){
+  const n = parseInt($('conta').value, 10), ok = n >= CONTA_MIN && n <= CONTA_MAX;
+  R.conta = ok ? n : null;
+  $('pulso-bpm').innerHTML = ok ? `Seu batimento: <b>${n * 2} por minuto</b> <span class="nota">(${n} em 30 segundos × 2)</span>`
+    : $('conta').value && n > 0 ? 'Esse número parece fora do comum. Confira ou meça de novo.' : '';
+  $('cta').classList.toggle('off', !ok);
+}
+$('conta').addEventListener('input', () => { $('conta').value = $('conta').value.replace(/\D/g, '').slice(0, 3); validarConta(); });
+$('conta').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); $('conta').blur(); $('cta').click(); } });
 
 // ---------- nome ----------
 $('nome').addEventListener('input', () => { R.nome = $('nome').value.replace(/[<>]/g, '').slice(0, 40); $('cta').classList.toggle('off', nome1().length < 2); });
@@ -243,13 +272,20 @@ $('cta').addEventListener('click', () => {
   if (cur === 'nome'){ R.nome = nomeBonito(); track('answer', { stepId:'nome', valueText:'ok' }); return proxima(); }
   if (cur === 'idade'){ track('answer', { stepId:'idade', valueText:String(R.idade), props:{ como:como.idade || 'padrao' } }); return proxima(); }
   if (cur === 'cintura'){ track('answer', { stepId:'cintura', valueText:String(R.cintura), props:{ como:como.cintura || 'padrao' } }); return proxima(); }
-  if (cur === 'fc'){ R.fcComo = como.fc || 'padrao'; track('answer', { stepId:'fc', valueText:String(R.fc), props:{ como:R.fcComo } }); return proxima(); }
-  if (cur === 'pulso'){ R.fc = R.conta * 2; R.fcComo = 'mediu'; track('answer', { stepId:'fc', valueText:String(R.fc), props:{ como:'mediu', batidas30s:R.conta } }); return proxima(); }
+  if (cur === 'fc'){
+    if (fcModo === 'medir') return iniciarPulso();
+    if (fcModo === 'contou'){ if (!R.conta) return $('conta').focus(); R.fc = R.conta * 2; R.fcComo = 'mediu'; track('answer', { stepId:'fc', valueText:String(R.fc), props:{ como:'mediu', batidas30s:R.conta } }); return proxima(); }
+    if (fcModo === 'sei'){ R.fcComo = como.fc || 'padrao'; track('answer', { stepId:'fc', valueText:String(R.fc), props:{ como:R.fcComo } }); return proxima(); }
+    return;
+  }
   if (UM.includes(cur) || cur === 'estudo') return proxima();
 });
 $('cta-2').addEventListener('click', () => {
   if (cur === 'nome'){ R.nome = ''; $('nome').value = ''; track('answer', { stepId:'nome', valueText:'pulou' }); proxima(); }
-  else if (cur === 'fc'){ track('answer', { stepId:'fc', valueText:'medir' }); show('pulso'); }
+  else if (cur === 'fc'){
+    if (fcModo === 'medir'){ track('answer', { stepId:'fc', valueText:'sei' }); modoFc('sei'); }
+    else { track('answer', { stepId:'fc', valueText:'medir' }); R.conta = null; modoFc('medir'); }
+  }
 });
 
 // ---------- carregamento ----------
@@ -355,4 +391,4 @@ $('aviso-link').addEventListener('click', () => { track('cta_click', { stepId:cu
 // ---------- início ----------
 document.querySelectorAll('.opts[data-q]').forEach(ligarOpcoes);
 show('capa');
-window.__escada = { R, estado:() => ({ cur, codigo, res:RES, barra:window.__barra, variante:VAR }), show, mensagem, calcularConta, ORDEM };
+window.__escada = { R, estado:() => ({ cur, codigo, res:RES, barra:window.__barra, variante:VAR, fcModo }), show, mensagem, calcularConta, ORDEM, fimPulso };

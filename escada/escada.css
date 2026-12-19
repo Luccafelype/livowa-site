@@ -175,10 +175,18 @@ b,strong{font-weight:700}
 .duas-idades > div{flex:1;background:var(--bg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px}
 .duas-idades b{font-size:var(--t1);line-height:1.1;font-variant-numeric:tabular-nums}
 .duas-idades .sua b{color:var(--accent)}
-.pulso{display:flex;flex-direction:column;align-items:center;gap:10px}
-.pulso .relogio{font-size:var(--tn);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
-.pulso .btn{max-width:320px}
+.pulso{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px}
+/* 19/12: o cronômetro em destaque (anel que esvazia em 30 s, número grande no meio) */
+.anel-pulso{width:min(230px,60vw)}
+.anel-pulso b{font-size:var(--tn);font-weight:700;color:var(--accent)}
+.anel-pulso .pr{transition:stroke-dashoffset 1s linear}
+.pulso-txt{font-weight:700;text-align:center}
+.ponte-capa{color:var(--muted)}
+.pulso-conta{display:flex;flex-direction:column;gap:12px}
+.pulso-perg{display:block;font-size:var(--t1);font-weight:700;line-height:1.15;margin-bottom:14px}
+#conta{font-size:var(--t1);font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.pulso-bpm{min-height:1.45em}
+.pulso-bpm b{color:var(--accent)}
 .dica{background:var(--accent-2);border-radius:12px;padding:12px 14px;font-size:var(--t3);line-height:1.45}
 .trava{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .trava .cadeado{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--accent-2);color:var(--accent);font-size:var(--t1)}
-#pulso-conta{display:flex;flex-direction:column;gap:16px}

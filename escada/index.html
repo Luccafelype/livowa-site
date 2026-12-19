@@ -8,7 +8,7 @@
 <title>Teste: qual é a idade real do seu condicionamento? · Dr. Lucca</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="escada.css?v=1">
+<link rel="stylesheet" href="escada.css?v=2">
 </head>
 <body>
 <!-- livowa.com/escada (07/12/2026) · teste da ESCADA: idade do condicionamento pela conta sem exercício do estudo HUNT
@@ -29,6 +29,8 @@
     <div class="medico-mini"><img src="/assets/img/dr-lucca-avatar.jpg" alt="" width="40" height="40"><span class="nota">Dr. Lucca Marques · Médico · CRM-GO 33.990</span></div>
     <p class="etq">Teste · 2 minutos</p>
     <h1>Descubra a idade real do seu condicionamento</h1>
+    <!-- 19/12 (Lucca): ponte com o vídeo do Fumante. Quem chega espera a escada; aqui é o cálculo da Noruega do fim do vídeo. -->
+    <p class="ponte-capa">Sem subir escada: é o cálculo dos pesquisadores da Noruega, pela sua cintura e pelo seu batimento.</p>
     <p>Para começar, você é:</p>
     <div class="opts duas" data-q="sexo">
       <button type="button" class="opt grande" data-v="f">Mulher</button>
@@ -55,7 +57,9 @@
       <p class="num">37 mil noruegueses acompanhados por 24 anos.</p>
       <p>Quem tinha o condicionamento estimado mais baixo morreu mais cedo, principalmente de doença do coração.</p>
     </div>
-    <p>A conta usa só o que você já sabe: idade, cintura, batimento em repouso e quanto você se mexe.</p>
+    <!-- 19/12 (Lucca: "no vídeo da escada a gente não fala que é pouco prático"): por que não a escada, nas palavras do vídeo -->
+    <p>A escada só avisa quando o fôlego já está ruim, e cronometrar a subida sozinh<span class="ao">a</span> é pouco prático. Esta conta usa a sua idade, a cintura, o batimento em repouso e quanto você se mexe.</p>
+    <p>O batimento a gente mede junto, com o cronômetro daqui.</p>
     <p class="nota">Fonte: Nes et al., Med Sci Sports Exerc 2014 · estudo HUNT, Noruega</p>
   </section>
 
@@ -65,23 +69,27 @@
     <div class="wheelbox"><label id="l-cintura" class="sr">Sua cintura</label><div class="wheel-wrap"><div class="wheel" id="w-cintura" tabindex="0" role="listbox" aria-labelledby="l-cintura" aria-describedby="un-cintura"></div><span class="un" id="un-cintura">cm</span></div></div>
   </section>
 
+  <!-- batimento (19/12, Lucca: "ajudar a pessoa com o cronômetro, quantos batimentos ela teve nesse tempo para ela digitar e
+       já calcular automático"). O cronômetro de 30 s é o caminho principal (× 2, o método que a NTNU indica): 3-2-1, 30 s com
+       o anel esvaziando, ela digita as batidas e a página mostra o por minuto. "Já sei o meu" abre a roda (relógio, aparelho). -->
   <section class="screen q" data-s="fc" hidden>
-    <h2>Qual é o seu batimento em repouso?</h2>
-    <p class="nota">Sentad<span class="ao">a</span>, depois de alguns minutos parad<span class="ao">a</span>. Se o seu relógio mede, use o número dele.</p>
-    <div class="wheelbox"><label id="l-fc" class="sr">Batimentos por minuto</label><div class="wheel-wrap"><div class="wheel" id="w-fc" tabindex="0" role="listbox" aria-labelledby="l-fc" aria-describedby="un-fc"></div><span class="un" id="un-fc">por min</span></div></div>
-  </section>
-
-  <!-- medir o pulso com o relógio da página (30 s × 2, o método que a NTNU indica) -->
-  <section class="screen q" data-s="pulso" hidden>
-    <h2>Vamos medir agora</h2>
-    <p class="dica">Sente e fique parad<span class="ao">a</span> por um minuto. Ponha dois dedos no pulso, logo abaixo do polegar, ou no pescoço, ao lado da garganta. Toque em Começar e conte as batidas até o relógio parar.</p>
-    <div class="pulso" id="pulso-rel">
-      <span class="relogio" id="relogio">30</span>
-      <button type="button" class="btn" id="pulso-ir">Começar</button>
+    <div id="fc-medir">
+      <h2 id="fc-tit">Agora, o seu batimento em repouso</h2>
+      <p class="dica" id="fc-dica">Sente e fique parad<span class="ao">a</span> por um minuto. Ponha dois dedos no pulso, logo abaixo do polegar, ou no pescoço, ao lado da garganta. Achou as batidas? Toque em Começar e conte até o relógio parar.</p>
+      <div class="pulso" id="pulso-rel">
+        <div class="prog anel-pulso"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="tr"/><circle cx="60" cy="60" r="52" class="pr" id="pulso-c"/></svg><b id="relogio">30</b></div>
+        <p class="pulso-txt" id="pulso-txt" aria-live="polite">30 segundos</p>
+      </div>
+      <div class="pulso-conta" id="pulso-conta" hidden>
+        <label class="campo"><span class="pulso-perg">Quantas batidas você contou?</span>
+          <input id="conta" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" enterkeyhint="done" placeholder="Digite o número"></label>
+        <p class="pulso-bpm" id="pulso-bpm" aria-live="polite"></p>
+      </div>
     </div>
-    <div id="pulso-conta" hidden>
-      <h2>Quantas batidas você contou?</h2>
-      <div class="wheelbox"><label id="l-conta" class="sr">Batidas em 30 segundos</label><div class="wheel-wrap"><div class="wheel" id="w-conta" tabindex="0" role="listbox" aria-labelledby="l-conta" aria-describedby="un-conta"></div><span class="un" id="un-conta">batidas</span></div></div>
+    <div id="fc-sei" hidden>
+      <h2>Qual é o seu batimento em repouso?</h2>
+      <p class="nota">Sentad<span class="ao">a</span>, depois de alguns minutos parad<span class="ao">a</span>. Use o número do seu relógio ou do aparelho de pressão.</p>
+      <div class="wheelbox"><label id="l-fc" class="sr">Batimentos por minuto</label><div class="wheel-wrap"><div class="wheel" id="w-fc" tabindex="0" role="listbox" aria-labelledby="l-fc" aria-describedby="un-fc"></div><span class="un" id="un-fc">por min</span></div></div>
     </div>
   </section>
 
@@ -170,6 +178,6 @@
   </div></div>
 </div>
 <script defer src="/assets/js/ponte.js?v=2"></script>
-<script type="module" src="app.js?v=1"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
